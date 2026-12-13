@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="es" class="dark"><head><script>(function(){
+function slug(s){
+  try{return s.trim().toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu,'').replace(/\s+/g,'-');}
+  catch(e){return s.trim().toLowerCase().replace(/[^a-z0-9\s_-]/g,'').replace(/\s+/g,'-');}
+}
+function findHashTarget(hash){
+  if(!hash||hash==='#')return null;
+  var raw=hash.charAt(0)==='#'?hash.slice(1):hash;
+  var dec=raw;
+  try{dec=decodeURIComponent(raw);}catch(e){}
+  var el=document.getElementById(raw)||document.getElementById(dec);
+  if(el)return el;
+  try{
+    if(typeof CSS!=='undefined'&&CSS.escape){
+      el=document.querySelector('[name="'+CSS.escape(raw)+'"]')||
+         document.querySelector('[name="'+CSS.escape(dec)+'"]');
+    }else{
+      var named=document.getElementsByName(raw);
+      if(named&&named.length>0)return named[0];
+    }
+  }catch(e){}
+  if(el)return el;
+  var targetSlug=slug(dec);
+  if(targetSlug){
+    var headings=document.querySelectorAll('h1,h2,h3,h4,h5,h6');
+    for(var i=0;i<headings.length;i++){
+      if(slug(headings[i].textContent||'')===targetSlug)return headings[i];
+    }
+  }
+  return null;
+}
+function getInPageHash(a,href){
+  if(href.charAt(0)==='#')return href;
+  try{
+    var u=new URL(href,window.location.href);
+    if(u.hash&&u.origin===window.location.origin&&u.pathname===window.location.pathname){
+      return u.hash;
+    }
+  }catch(e){}
+  return null;
+}
+function findAnchor(target){
+  var el=target instanceof Element?target:(target&&target.parentElement?target.parentElement:null);
+  return el&&typeof el.closest==='function'?el.closest('a'):null;
+}
+function configureAnchor(a){
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  if(getInPageHash(a,href)!==null)return;
+  var t=a.getAttribute('target');
+  if(!t||t.toLowerCase()!=='_blank'){a.setAttribute('target','_blank');}
+  if(!a.getAttribute('rel')){a.setAttribute('rel','noopener noreferrer');}
+}
+function configureAllAnchors(){
+  var anchors=document.querySelectorAll('a[href]');
+  for(var i=0;i<anchors.length;i++){configureAnchor(anchors[i]);}
+}
+if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',configureAllAnchors,{once:true});
+}else{
+  configureAllAnchors();
+}
+document.addEventListener('click',function(event){
+  var a=findAnchor(event.target);
+  if(a)configureAnchor(a);
+},{capture:true});
+document.addEventListener('click',function(event){
+  if(event.defaultPrevented)return;
+  var a=findAnchor(event.target);
+  if(!a)return;
+  var href=a.getAttribute('href');
+  if(!href||href.trim().toLowerCase().indexOf('javascript:')===0||a.hasAttribute('download'))return;
+  var hash=getInPageHash(a,href);
+  if(hash===null)return;
+  event.preventDefault();
+  if(hash==='#'){window.scrollTo({top:0,behavior:'smooth'});return;}
+  var targetEl=findHashTarget(hash);
+  if(targetEl){targetEl.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+})();</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InkMastery Academy | Curso Completo de Tatuaje Profesional</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fuente Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <!-- Font Awesome para iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#09090b',
+              900: '#121215',
+              850: '#18181c',
+              800: '#202026',
+              700: '#2e2e36',
+            },
+            gold: {
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Personalización de barras de desplazamiento y transiciones suaves */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121215;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e2e36;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+    input[type="range"] {
+      accent-color: #f59e0b;
+    }
+    .tab-active {
+      border-bottom: 2px solid #f59e0b;
+      color: #fbbf24;
+    }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-0{left:0px}.left-3{left:0.75rem}.right-5{right:1.25rem}.top-0{top:0px}.top-1\/2{top:50%}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.my-3{margin-top:0.75rem;margin-bottom:0.75rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-1\.5{margin-right:0.375rem}.mr-2{margin-right:0.5rem}.mt-1{margin-top:0.25rem}.mt-3{margin-top:0.75rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1\.5{margin-top:0.375rem}.mt-2\.5{margin-top:0.625rem}.mt-8{margin-top:2rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-10{height:2.5rem}.h-2{height:0.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.h-screen{height:100vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-8{width:2rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-full{--tw-translate-x:-100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.list-decimal{list-style-type:decimal}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-1{gap:0.25rem}.gap-4{gap:1rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-r{border-right-width:1px}.border-t{border-top-width:1px}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-gold-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-gold-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-obsidian-700{--tw-border-opacity:1;border-color:rgb(46 46 54 / var(--tw-border-opacity, 1))}.border-obsidian-700\/80{border-color:rgb(46 46 54 / 0.8)}.border-obsidian-800{--tw-border-opacity:1;border-color:rgb(32 32 38 / var(--tw-border-opacity, 1))}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-obsidian-700\/90{border-color:rgb(46 46 54 / 0.9)}.border-red-500\/30{border-color:rgb(239 68 68 / 0.3)}.border-transparent{border-color:transparent}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-emerald-600\/20{background-color:rgb(5 150 105 / 0.2)}.bg-gold-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-obsidian-800{--tw-bg-opacity:1;background-color:rgb(32 32 38 / var(--tw-bg-opacity, 1))}.bg-obsidian-850{--tw-bg-opacity:1;background-color:rgb(24 24 28 / var(--tw-bg-opacity, 1))}.bg-obsidian-900{--tw-bg-opacity:1;background-color:rgb(18 18 21 / var(--tw-bg-opacity, 1))}.bg-obsidian-900\/95{background-color:rgb(18 18 21 / 0.95)}.bg-obsidian-950{--tw-bg-opacity:1;background-color:rgb(9 9 11 / var(--tw-bg-opacity, 1))}.bg-obsidian-950\/60{background-color:rgb(9 9 11 / 0.6)}.bg-red-500\/15{background-color:rgb(239 68 68 / 0.15)}.bg-red-500\/20{background-color:rgb(239 68 68 / 0.2)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0 / var(--tw-bg-opacity, 1))}.bg-gold-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-red-600\/20{background-color:rgb(220 38 38 / 0.2)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-gold-400{--tw-gradient-from:#fbbf24 var(--tw-gradient-from-position);--tw-gradient-to:rgb(251 191 36 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gold-600{--tw-gradient-from:#d97706 var(--tw-gradient-from-position);--tw-gradient-to:rgb(217 119 6 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-gold-500\/20{--tw-gradient-from:rgb(245 158 11 / 0.2) var(--tw-gradient-from-position);--tw-gradient-to:rgb(245 158 11 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-gold-400{--tw-gradient-to:#fbbf24 var(--tw-gradient-to-position)}.to-gold-600{--tw-gradient-to:#d97706 var(--tw-gradient-to-position)}.to-gold-500\/5{--tw-gradient-to:rgb(245 158 11 / 0.05) var(--tw-gradient-to-position)}.p-1\.5{padding:0.375rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.pb-3{padding-bottom:0.75rem}.pl-8{padding-left:2rem}.pr-3{padding-right:0.75rem}.pt-2{padding-top:0.5rem}.pl-5{padding-left:1.25rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-sans{font-family:Inter, sans-serif}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.tracking-widest{letter-spacing:0.1em}.tracking-wider{letter-spacing:0.05em}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-gold-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-gold-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-obsidian-950{--tw-text-opacity:1;color:rgb(9 9 11 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-zinc-100{--tw-text-opacity:1;color:rgb(244 244 245 / var(--tw-text-opacity, 1))}.text-zinc-200{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.text-zinc-300{--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.text-zinc-400{--tw-text-opacity:1;color:rgb(161 161 170 / var(--tw-text-opacity, 1))}.text-zinc-500{--tw-text-opacity:1;color:rgb(113 113 122 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-zinc-500::placeholder{--tw-placeholder-opacity:1;color:rgb(113 113 122 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-gold-500\/20{--tw-shadow-color:rgb(245 158 11 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-gold-500\/15{--tw-shadow-color:rgb(245 158 11 / 0.15);--tw-shadow:var(--tw-shadow-colored)}.backdrop-blur{--tw-backdrop-blur:blur(8px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.selection\:bg-gold-500\/30 *::selection{background-color:rgb(245 158 11 / 0.3)}.selection\:text-gold-400 *::selection{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.selection\:bg-gold-500\/30::selection{background-color:rgb(245 158 11 / 0.3)}.selection\:text-gold-400::selection{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600\/30:hover{background-color:rgb(5 150 105 / 0.3)}.hover\:bg-obsidian-700:hover{--tw-bg-opacity:1;background-color:rgb(46 46 54 / var(--tw-bg-opacity, 1))}.hover\:bg-obsidian-800\/60:hover{background-color:rgb(32 32 38 / 0.6)}.hover\:bg-gold-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-obsidian-800:hover{--tw-bg-opacity:1;background-color:rgb(32 32 38 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600\/30:hover{background-color:rgb(220 38 38 / 0.3)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-zinc-300:hover{--tw-text-opacity:1;color:rgb(212 212 216 / var(--tw-text-opacity, 1))}.hover\:text-zinc-200:hover{--tw-text-opacity:1;color:rgb(228 228 231 / var(--tw-text-opacity, 1))}.focus\:border-gold-500:focus{--tw-border-opacity:1;border-color:rgb(245 158 11 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-2{gap:0.5rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:hidden{display:none}.lg\:translate-x-0{--tw-translate-x:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.lg\:flex-row{flex-direction:row}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:py-8{padding-top:2rem;padding-bottom:2rem}}</style></head>
+<body class="bg-obsidian-950 text-zinc-100 font-sans antialiased selection:bg-gold-500/30 selection:text-gold-400">
+
+  <!-- Contenedor Principal -->
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Header Móvil -->
+    <header class="lg:hidden sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur border-b border-obsidian-700 px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <button id="mobileMenuBtn" class="p-2 rounded-lg bg-obsidian-800 text-gold-400 hover:bg-obsidian-700 focus:outline-none" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars text-lg"></i>
+        </button>
+        <div>
+          <span class="font-extrabold tracking-tight text-white text-base">INK<span class="text-gold-500">MASTERY</span></span>
+          <span class="block text-[10px] uppercase tracking-widest text-zinc-400">Academia Profesional</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="downloadStandaloneHTML()" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5" title="Descargar index.html">
+          <i class="fa-solid fa-download"></i><span>HTML</span>
+        </button>
+        <span id="mobileProgressBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">0%</span>
+      </div>
+    </header>
+
+    <!-- Backdrop Móvil -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/70 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+
+    <!-- Barra Lateral de Navegación -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-80 bg-obsidian-900 border-r border-obsidian-700 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+      <!-- Logo y Progreso -->
+      <div class="p-5 border-b border-obsidian-700">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center text-obsidian-950 font-black text-xl shadow-lg shadow-gold-500/20">
+              <i class="fa-solid fa-pen-nib"></i>
+            </div>
+            <div>
+              <h1 class="font-extrabold text-lg tracking-tight text-white leading-none">INK<span class="text-gold-500">MASTERY</span></h1>
+              <p class="text-xs text-zinc-400 mt-1">Curso Integral de Tatuaje</p>
+            </div>
+          </div>
+          <button id="closeSidebarBtn" class="lg:hidden p-2 text-zinc-400 hover:text-white">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+
+        <!-- Barra de Progreso Global -->
+        <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-700/80">
+          <div class="flex justify-between items-center text-xs mb-1.5">
+            <span class="text-zinc-400 font-medium">Progreso del Curso</span>
+            <span id="globalProgressText" class="text-gold-400 font-bold">0% (0/20)</span>
+          </div>
+          <div class="w-full h-2 bg-obsidian-800 rounded-full overflow-hidden">
+            <div id="globalProgressBar" class="h-full bg-gradient-to-r from-gold-600 to-gold-400 transition-all duration-500 rounded-full" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Buscador Rápido -->
+        <div class="mt-3 relative">
+          <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-zinc-500 text-xs"></i>
+          <input type="text" id="searchInput" placeholder="Buscar técnica, aguja, voltaje..." class="w-full bg-obsidian-950 border border-obsidian-700 rounded-xl pl-8 pr-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-gold-500 transition">
+        </div>
+      </div>
+
+      <!-- Lista de Módulos -->
+      <nav id="moduleNav" class="flex-1 overflow-y-auto p-3 space-y-1.5"><!-- Se genera dinámicamente por JS --></nav>
+
+      <!-- Acceso Directo Diagnóstico en Cabina -->
+      <div class="p-3 border-t border-obsidian-700 bg-obsidian-950/60 space-y-2">
+        <button onclick="openTroubleshootingModal()" class="w-full py-2.5 px-3 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/30 text-left flex items-center gap-3 transition group">
+          <div class="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+            <i class="fa-solid fa-kit-medical"></i>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-white">SOS Cabina en Vivo</div>
+            <div class="text-[11px] text-zinc-400">Diagnóstico rápido de errores</div>
+          </div>
+        </button>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button onclick="downloadStandaloneHTML()" class="py-2 px-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-download"></i> Descargar .HTML
+          </button>
+          <button onclick="openInstallGuideModal()" class="py-2 px-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-obsidian-700 text-zinc-200 text-[11px] font-bold flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-mobile-screen"></i> Instalar App
+          </button>
+        </div>
+        <button onclick="resetCourseProgress()" class="w-full py-1.5 px-3 rounded-lg text-[11px] text-zinc-500 hover:text-zinc-300 hover:bg-obsidian-800/60 transition flex items-center justify-center gap-1.5">
+          <i class="fa-solid fa-rotate-left"></i> Reiniciar progreso guardado
+        </button>
+      </div>
+    </aside>
+
+    <!-- Área Principal de Contenido -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Banner de Resultados de Búsqueda (oculto por defecto) -->
+      <div id="searchResultsPanel" class="hidden bg-obsidian-900 border-b border-obsidian-700 p-4 lg:px-8">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-sm font-bold text-gold-400"><i class="fa-solid fa-filter mr-2"></i>Resultados de búsqueda</h3>
+            <button onclick="clearSearch()" class="text-xs text-zinc-400 hover:text-white underline">Cerrar búsqueda</button>
+          </div>
+          <div id="searchResultsList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Contenedor Dinámico del Módulo Activo -->
+      <div id="mainContent" class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8"><!-- Renderizado dinámico --></div>
+
+      <!-- Footer -->
+      <footer class="border-t border-obsidian-800 py-5 px-6 text-center text-xs text-zinc-500">
+        InkMastery Academy • Programa Integral de Formación Profesional en Tatuaje • Guarda tu progreso automáticamente en este navegador.
+      </footer>
+    </main>
+  </div>
+
+  <!-- Modal Interactivo de Diagnóstico en Cabina (Troubleshooting) -->
+  <div id="troubleshootingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-obsidian-700 flex items-center justify-between bg-obsidian-850">
+        <div class="flex items-center gap-3">
+          <span class="w-9 h-9 rounded-xl bg-red-500/20 text-red-400 flex items-center justify-center">
+            <i class="fa-solid fa-stethoscope"></i>
+          </span>
+          <div>
+            <h3 class="font-bold text-white text-base">Diagnóstico Rápido en Cabina (Troubleshooting)</h3>
+            <p class="text-xs text-zinc-400">Selecciona el síntoma que ocurre durante la sesión para ver la solución inmediata</p>
+          </div>
+        </div>
+        <button onclick="closeTroubleshootingModal()" class="p-2 rounded-lg text-zinc-400 hover:text-white hover:bg-obsidian-700">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2" id="troubleSelector">
+          <!-- Botones de síntomas -->
+        </div>
+        <div id="troubleOutput" class="bg-obsidian-950 border border-obsidian-700 rounded-xl p-4">
+          <!-- Respuesta detallada -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Guía de Instalación PWA (iPhone y Android) -->
+  <div id="installGuideModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl max-w-lg w-full p-5 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-obsidian-700 pb-3">
+        <h3 class="font-bold text-white text-base flex items-center gap-2">
+          <i class="fa-solid fa-mobile-screen-button text-gold-400"></i> Instalar como App en iPhone y Android
+        </h3>
+        <button onclick="closeInstallGuideModal()" class="p-1.5 rounded-lg text-zinc-400 hover:text-white hover:bg-obsidian-700">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="space-y-3 text-xs text-zinc-300 leading-relaxed">
+        <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-800">
+          <div class="font-bold text-gold-400 mb-1">Paso 1: Descarga y publica gratis (10 segundos)</div>
+          <p>Pulsa <strong>Descargar .HTML</strong> para guardar <code>index.html</code> en una carpeta. Luego entra a <strong>app.netlify.com/drop</strong> y arrastra esa carpeta para obtener tu enlace web gratuito.</p>
+        </div>
+        <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-800">
+          <div class="font-bold text-white mb-1"><i class="fa-brands fa-apple mr-1.5"></i>iPhone (Safari)</div>
+          <p>Abre tu enlace en Safari, toca el botón <strong>Compartir</strong> (cuadro con flecha hacia arriba) y selecciona <strong>"Agregar a inicio"</strong>.</p>
+        </div>
+        <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-800">
+          <div class="font-bold text-emerald-400 mb-1"><i class="fa-brands fa-android mr-1.5"></i>Android (Chrome)</div>
+          <p>Abre tu enlace en Chrome, toca el menú de tres puntos (<strong>⋮</strong>) arriba a la derecha y selecciona <strong>"Instalar aplicación"</strong>.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="downloadStandaloneHTML()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-xs font-extrabold transition">
+          <i class="fa-solid fa-download mr-1.5"></i>Descargar index.html ahora
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación Toast (en lugar de alert) -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-obsidian-800 border border-gold-500/40 text-white px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 text-sm">
+    <i class="fa-solid fa-circle-check text-gold-400"></i>
+    <span id="toastMessage">Progreso guardado</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // BASE DE DATOS COMPLETA Y EXTENDIDA DEL CURSO (7 PARTES + MÓDULO EXTRA)
+    // =========================================================================
+    const courseData = [
+      {
+        id: 1,
+        shortTitle: "Parte 1: Inicio",
+        title: "Parte 1: Inicio al Tatuaje (Fundamentos y Bioseguridad)",
+        subtitle: "Protocolos clínicos avanzados, anatomía dérmica (1.5–2.0 mm), física de máquinas, nomenclatura de cartuchos y stencil.",
+        icon: "fa-shield-virus",
+        level: "Nivel Inicial • Obligatorio",
+        theory: [
+          {
+            heading: "Módulo 1.1: Bioseguridad Clínica, Patógenos y Protocolo de Cabina",
+            badge: "Seguridad",
+            content: `
+              <p class="mb-3">Tatuar implica perforar la barrera epidérmica cientos de veces por minuto, entrando en contacto directo con sangre, linfa y fluidos intersticiales. La regla universal de bioseguridad exige <strong>tratar a todo cliente como potencial portador de patógenos de transmisión sanguínea</strong> (Hepatitis B, Hepatitis C y VIH).</p>
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800 mb-3 space-y-2 text-xs">
+                <div class="font-bold text-gold-400 uppercase tracking-wider">Protocolo Cronológico de Preparación (Setup Estéril)</div>
+                <ol class="list-decimal pl-5 space-y-1.5 text-zinc-300">
+                  <li><strong>Desinfección previa de superficies:</strong> Rocía camilla, apoyabrazos, mesa auxiliar y fuente con desinfectante hospitalario (amonio cuaternario de 5ª generación o alcohol isopropílico al 70%) y deja actuar el tiempo de contacto (3 a 5 min) antes de secar.</li>
+                  <li><strong>Lavado clínico y primer par de guantes:</strong> Lava manos y antebrazos con jabón antiséptico (clorhexidina o povidona) durante 40–60 segundos. Coloca guantes de nitrilo (nunca látex, por alergias).</li>
+                  <li><strong>Aislamiento con barreras desechables:</strong> Cubre la mesa con film osmótico y campo quirúrgico impermeable; envuelve máquina, grip y cable RCA con fundas plásticas; cubre la botella piseta y el pulverizador de jabón verde.</li>
+                  <li><strong>Dispensación sin retorno:</strong> Extrae vaselina médica con abatelenguas desechable y colócala sobre el campo. Fija las copas de tinta (ink caps) con una gota de vaselina en su base para evitar derrames.</li>
+                  <li><strong>Apertura estéril frente al cliente:</strong> Abre los blísteres de cartuchos de agujas frente al cliente verificando fecha de caducidad e indicador de esterilización por gas Óxido de Etileno (EO).</li>
+                </ol>
+              </div>
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+                <li><strong>Contaminación Cruzada:</strong> Si con guantes contaminados tocas una superficie sin barrera (celular, cajón, puerta, botella sin cubrir), debes <em>desechar los guantes inmediatamente, higienizar tus manos y colocar un par limpio</em>.</li>
+                <li><strong>Contraindicaciones Médicas (Cuándo NO tatuar):</strong> Embarazo o lactancia, diabetes no controlada, toma de anticoagulantes o isotretinoína (Roaccutane: esperar 6–12 meses), queloides activos, quemaduras solares recientes, heridas abiertas, acné severo o dermatitis/psoriasis activa en la zona.</li>
+              </ul>
+            `
+          },
+          {
+            heading: "Módulo 1.2: Anatomía de la Piel, Cicatrización y Profundidad Exacta",
+            badge: "Anatomía",
+            content: `
+              <p class="mb-3">La piel humana es un órgano dinámico y elástico compuesto por tres estratos principales. La permanencia y nitidez del tatuaje dependen exclusivamente de alojar el pigmento en el rango de <strong>1.5 mm a 2.0 mm</strong>:</p>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3">
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-amber-500/30">
+                  <div class="text-xs font-bold text-amber-400 uppercase">1. Epidermis (0.1 – 0.5 mm)</div>
+                  <p class="text-xs text-zinc-300 mt-1">Epitelio escamoso sin vasos sanguíneos que se renueva cada ~28 días. Si la tinta queda aquí, se expulsa al caer la costra (<strong>Ink Dropout</strong>), dejando trazos fantasma o cortados.</p>
+                </div>
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-emerald-500/40">
+                  <div class="text-xs font-bold text-emerald-400 uppercase">2. Dermis (1.0 – 2.0 mm) • IDEAL</div>
+                  <p class="text-xs text-zinc-300 mt-1">Tejido conectivo rico en colágeno y elastina. Los macrófagos fagocitan las partículas de tinta y quedan fijos en la matriz dérmica de por vida.</p>
+                </div>
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-red-500/30">
+                  <div class="text-xs font-bold text-red-400 uppercase">3. Hipodermis (> 2.5 mm)</div>
+                  <p class="text-xs text-zinc-300 mt-1">Tejido adiposo subcutáneo. El pigmento migra sin contención entre células grasas creando un halo azulado borroso (<strong>Blowout</strong>) y trauma cicatricial.</p>
+                </div>
+              </div>
+              <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700 text-xs space-y-1.5">
+                <div class="font-bold text-gold-400">Mapa de Grosor Cutáneo por Zona Anatómica:</div>
+                <p><strong>Zonas Delicadas / Piel Fina (1.0 – 1.3 mm):</strong> Cuello, detrás de orejas, muñeca interna, costillas, empeine, dedos y pliegues internos. Exigen menor voltaje (-0.8 V) y mano sumamente ligera.</p>
+                <p><strong>Zonas Ideales / Piel Estándar (1.5 – 2.0 mm):</strong> Cara externa del antebrazo, bíceps, deltoides, muslo frontal y pantorrilla. Son las mejores zonas para iniciar en piel real.</p>
+                <p><strong>Zonas Gruesas o Hiperqueratinizadas (2.0 – 2.5 mm):</strong> Espalda alta, glúteos, codos, rodillas y palmas/plantas (estas últimas poseen una capa córnea muy gruesa con alta tasa de rechazo de tinta).</p>
+              </div>
+            `
+          },
+          {
+            heading: "Módulo 1.3: Física de Máquinas, Stroke y Nomenclatura de Agujas",
+            badge: "Equipo",
+            content: `
+              <p class="mb-3">Comprender la mecánica de tu herramienta evita compensar errores técnicos con fuerza excesiva:</p>
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5 mb-3">
+                <li><strong>Máquinas de Bobinas (Coil):</strong> Operan por electroimanes y flejes. Poseen un golpe seco con ligera retracción elástica, excelentes para líneas tradicionales gruesas, pero pesadas y ruidosas.</li>
+                <li><strong>Máquinas Rotativas y Tipo Pen:</strong> Motor eléctrico que transforma rotación en movimiento lineal constante. El parámetro clave es el <strong>Stroke (recorrido de excéntrica)</strong>:
+                  <br>• <em>2.5 – 3.0 mm (Corto):</em> Impacto suave para sombreado en capas, realismo y pieles delicadas.
+                  <br>• <em>3.5 mm (Medio / Híbrido):</em> Versátil para línea fina/media, sombra y relleno ligero.
+                  <br>• <em>4.0 – 4.2+ mm (Largo):</em> Golpe contundente para líneas gruesas en una sola pasada y relleno sólido (<em>Color Packing</em>).</li>
+              </ul>
+              <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700 text-xs space-y-1.5">
+                <div class="font-bold text-gold-400">Decodificación de Cartuchos: Ejemplo <code>12 07 RL LT</code></div>
+                <p><strong>12 (Calibre):</strong> Diámetro de cada aguja individual: <code>06</code> (0.20 mm), <code>08</code> (0.25 mm Bugpin), <code>10</code> (0.30 mm), <code>12</code> (0.35 mm Estándar).</p>
+                <p><strong>07 (Cantidad):</strong> Número total de agujas soldadas en el haz.</p>
+                <p><strong>RL (Configuración):</strong> <em>Round Liner</em> (cerradas en punta para líneas), <em>RS</em> Round Shader (abiertas en círculo para sombras/líneas gruesas), <em>M1</em> Magnum plana intercalada, <em>RM</em> Curved Magnum (perfil curvo).</p>
+                <p><strong>LT (Taper / Afilado):</strong> <em>Short Taper</em> (1.5 mm, deposita mucha tinta rápido, ideal relleno), <em>Medium Taper</em> (2.0 mm, uso general) y <em>Long Taper</em> (2.5–7.0 mm, punta muy afilada que penetra con mínimo trauma, ideal para realismo y degradados).</p>
+              </div>
+            `
+          },
+          {
+            heading: "Módulo 1.4: Fabricación de Stencil (Manual y Digital) y Transferencia",
+            badge: "Preparación",
+            content: `
+              <p class="mb-3">Un stencil nítido y resistente es tu mapa de navegación durante toda la sesión. Puedes fabricarlo de forma manual o digital según tu flujo de trabajo:</p>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 my-3 text-xs">
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700 space-y-1.5">
+                  <div class="font-bold text-gold-400 uppercase">1. Método Manual (Papel Hectográfico)</div>
+                  <p class="text-zinc-300">El papel hectográfico (ej. <em>Spirit</em>) consta de 4 hojas: hoja superior blanca de diseño, hoja protectora suelta (retirar antes de calcar), hoja carbónica morada y respaldo amarillo.</p>
+                  <p class="text-zinc-300">Apoya el conjunto sobre una superficie dura y repasa el diseño con bolígrafo de punta fina (0.5–0.7 mm) ejerciendo presión firme y pareja para transferir la cera morada al reverso de la hoja blanca.</p>
+                </div>
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700 space-y-1.5">
+                  <div class="font-bold text-gold-400 uppercase">2. Método Digital (Termocopiadora / EcoTank)</div>
+                  <p class="text-zinc-300"><strong>En Procreate / Photoshop:</strong> Exporta las líneas en negro puro sobre fondo blanco puro (alto contraste) y <strong>recuerda voltear el diseño horizontalmente (efecto espejo)</strong> antes de imprimir.</p>
+                  <p class="text-zinc-300"><strong>Termocopiadora:</strong> Retira la hoja protectora interna y el respaldo amarillo antes de pasar por los rodillos. <strong>Impresora Epson EcoTank:</strong> Usa tanques dedicados exclusivamente a tinta hectográfica líquida y papel vegetal/calco de 90 g.</p>
+                </div>
+              </div>
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+                <li><strong>Flujo Anatómico y Cortes de Alivio:</strong> Todo diseño debe acompañar las líneas musculares y mirar hacia el centro del cuerpo. Si el diseño es grande o va en una zona muy curva (hombro, pantorrilla, antebrazo), realiza <strong>pequeños cortes radiales con tijera en los bordes blancos del papel</strong> para que abrace la curva sin arrugarse ni doblarse.</li>
+                <li><strong>Rasurado y Desengrasado:</strong> Rasura siempre en dirección del vello con maquinilla desechable nueva (nunca en seco) y limpia con alcohol o jabón verde para eliminar sebo cutáneo.</li>
+                <li><strong>Postura Neutra:</strong> Coloca el stencil con el cliente <strong>de pie, con los brazos relajados a los costados</strong>. Si pones el calco con el brazo flexionado sobre la camilla, al ponerse de pie la piel rotará deformando el diseño.</li>
+                <li><strong>Aplicación y Curado (10–15 min):</strong> Extiende una capa <em>muy fina</em> de gel transfer hasta que la piel se sienta pegajosa (<em>tacky</em>). Apoya del centro hacia los bordes sin deslizar, retira con firmeza y <strong>deja secar mínimo 10 a 15 minutos</strong> al aire antes de tatuar.</li>
+              </ul>
+            `
+          }
+        ],
+        interactiveDiagramId: "skinAndNeedles",
+        videos: [
+          { title: "Higiene y Bioseguridad: Cómo armar la mesa de trabajo", url: "http://www.youtube.com/watch?v=SyNPHesCjGI", duration: "14 min" },
+          { title: "Profundidad de aguja al tatuar: Todo lo que necesitas saber", url: "http://www.youtube.com/watch?v=YUwzZESq_1o", duration: "11 min" },
+          { title: "Guía completa de agujas para el tatuaje: Medidas y tipos", url: "http://www.youtube.com/watch?v=O4SJxVomALo", duration: "16 min" }
+        ],
+        exercises: [
+          { id: "ex1_1", text: "Ejecutar un montaje completo de mesa estéril con barreras plásticas (film, funda de máquina, piseta cubierta, vaselina con paleta) y desmontaje seguro." },
+          { id: "ex1_2", text: "Inspeccionar con lupa o cámara macro la diferencia física entre cartuchos 1205RL, 1207RS, 1209M1 y 0809RM LT." },
+          { id: "ex1_3", text: "Realizar 5 transferencias de stencil geométrico en zonas curvas (antebrazo/pantorrilla) respetando los 15 minutos de curado." }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "Parte 2: Líneas",
+        title: "Parte 2: Líneas (Linework, Postura y Precisión)",
+        subtitle: "Biomecánica de agarre, estiramiento en 3 puntos, ángulo de 45°–60°, sincronía voltaje/velocidad y empalmes invisibles.",
+        icon: "fa-pen-fancy",
+        level: "Base Técnica",
+        theory: [
+          {
+            heading: "Módulo 2.1: Biomecánica, Agarre, Fulcro y Estiramiento en 3 Puntos",
+            badge: "Postura",
+            content: `
+              <p class="mb-2">La estabilidad de una línea no depende de tener "pulso de cirujano", sino de crear una estructura mecánica rígida entre ambas manos y la piel:</p>
+              <ul class="space-y-2 text-zinc-300 list-disc pl-5">
+                <li><strong>Agarre Ergónomico:</strong> Sujeta la máquina sobre la membrana entre pulgar e índice, guiándola con el dedo medio. Engrosa el grip con cinta cohesiva (<em>grip tape</em>) a unos 32–35 mm para absorber vibración y prevenir calambres.</li>
+                <li><strong>Anclaje Obligatorio (Fulcro):</strong> El borde cubital de tu mano y tu <strong>dedo meñique</strong> deben deslizarse permanentemente apoyados sobre la piel del cliente. Nunca tatúes con la mano suspendida en el aire.</li>
+                <li><strong>Bloqueo de Muñeca:</strong> Para líneas rectas o curvas amplias, bloquea la muñeca y desplaza todo el brazo desde el hombro y el codo.</li>
+                <li><strong>Estiramiento en 3 Puntos:</strong> Pulgar e índice de la mano no dominante abren la piel en dos direcciones opuestas, mientras el meñique/base de la mano dominante tensa el tercer vértice. Sin tensión firme, la aguja rebota y corta el tejido.</li>
+                <li><strong>Ángulo de 45° a 60° y Dirección:</strong> Inclina la máquina a 45°–60° respecto a la superficie y tira siempre del trazo <strong>hacia ti</strong> (<em>pulling lines</em>). Evita empujar la aguja en contra de su inclinación.</li>
+              </ul>
+            `
+          },
+          {
+            heading: "Módulo 2.2: Sincronía Voltaje vs. Velocidad de Mano y Calibración",
+            badge: "Calibración",
+            content: `
+              <p class="mb-2">Ajusta la salida de la aguja entre <strong>2.0 mm y 2.5 mm</strong> fuera de la boquilla del cartucho. Este margen permite <em>tatuar con la punta</em> viendo exactamente dónde entra el metal sin que el plástico roce y borre el stencil.</p>
+              <div class="overflow-x-auto my-3">
+                <table class="w-full text-left text-xs border border-obsidian-700 rounded-xl overflow-hidden">
+                  <thead class="bg-obsidian-950 text-gold-400 uppercase">
+                    <tr>
+                      <th class="p-2.5 border-b border-obsidian-700">Configuración</th>
+                      <th class="p-2.5 border-b border-obsidian-700">Voltaje Orientativo</th>
+                      <th class="p-2.5 border-b border-obsidian-700">Ritmo de Mano</th>
+                      <th class="p-2.5 border-b border-obsidian-700">Aplicación Principal</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-obsidian-800 bg-obsidian-900/50 text-zinc-300">
+                    <tr>
+                      <td class="p-2.5 font-bold">1RL – 3RL (Fineline)</td>
+                      <td class="p-2.5">6.0 V – 7.0 V</td>
+                      <td class="p-2.5">Fluido y ligero</td>
+                      <td class="p-2.5">Micro-detalles, texturas internas, tipografía fina</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-bold">5RL – 7RL (Media)</td>
+                      <td class="p-2.5">7.2 V – 8.2 V</td>
+                      <td class="p-2.5">Constante y firme</td>
+                      <td class="p-2.5">Contornos generales, botánica, anime, ilustración</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2.5 font-bold">9RL – 14RL / RS (Gruesa)</td>
+                      <td class="p-2.5">8.5 V – 9.5 V</td>
+                      <td class="p-2.5">Pausado y contundente</td>
+                      <td class="p-2.5">Old School, contornos exteriores, Blackwork</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-xs text-zinc-400"><strong>Regla de diagnóstico inmediato:</strong> Si la línea sale punteada, sube voltaje o frena la mano. Si la piel se inflama rápido y aparece halo azulado (<em>blowout</em>), baja voltaje o acelera ligeramente el trazo.</p>
+            `
+          },
+          {
+            heading: "Módulo 2.3: Empalmes Invisibles, Valoración y Dominio del Fineline",
+            badge: "Avanzado",
+            content: `
+              <ul class="space-y-2 text-zinc-300 list-disc pl-5">
+                <li><strong>Whipping Out / Whipping In (Empalmes):</strong> Cuando una línea supera el recorrido cómodo de tu mano, no frenes en seco. <em>Sal en rampa</em> levantando la máquina en diagonal hacia el aire mientras avanzas (<strong>Whip Out</strong>). Para retomar, entra en movimiento unos milímetros antes sobre el final desvanecido bajando progresivamente hasta los 1.5–2 mm (<strong>Whip In</strong>).</li>
+                <li><strong>Valoración de Línea (Line Weight):</strong> Construye profundidad visual asignando grosores jerárquicos: contornos exteriores gruesos (<code>9RL–14RL</code>), divisiones estructurales medias (<code>5RL–7RL</code>) y detalles internos sutiles (<code>3RL</code>).</li>
+                <li><strong>Protocolo Fineline (Línea Fina):</strong> Usa calibres <code>08</code> (0.25 mm) o <code>10</code> (0.30 mm) Long Taper. Trabaja en dermis superficial (~1.2–1.5 mm) con presión mínima (sin apoyar el peso de la máquina) y evita repasar sobre la misma línea.</li>
+                <li><strong>Cruces y Esquinas Cerradas:</strong> Detén el trazo un micro-milímetro antes del vértice para evitar que la intersección acumule exceso de tinta y forme un punto grueso.</li>
+              </ul>
+            `
+          }
+        ],
+        interactiveDiagramId: "lineSimulator",
+        videos: [
+          { title: "Mi Secreto para Tatuar Líneas Perfectas | Agarre y ángulos", url: "http://www.youtube.com/watch?v=C3K7IQHa_O0", duration: "13 min" },
+          { title: "Los 3 ERRORES que arruinan tus líneas en piel humana", url: "http://www.youtube.com/watch?v=sq-Z6cLny24", duration: "10 min" },
+          { title: "Cómo tatuar líneas finas paso a paso", url: "http://www.youtube.com/watch?v=P59AsfcDpfI", duration: "12 min" },
+          { title: "Clase completa: Cómo hacer líneas en piel sintética", url: "http://www.youtube.com/watch?v=Xnym8djNIQw", duration: "18 min" }
+        ],
+        exercises: [
+          { id: "ex2_1", text: "Trazar 10 líneas rectas paralelas de 12 cm en piel sintética con 1207RL y cortar la goma transversalmente para verificar profundidad uniforme de 1.5–2 mm." },
+          { id: "ex2_2", text: "Completar una espiral continua deteniéndose cada 3 cm para practicar empalmes invisibles (Whip Out / Whip In) sin puntos de unión." },
+          { id: "ex2_3", text: "Tatuar un diseño botánico o daga combinando 3 grosores distintos (1209RL contorno, 1205RL interior y 0803RL detalles finos)." }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "Parte 3: Relleno y Sombra",
+        title: "Parte 3: Relleno y Sombreado (Color Packing & Shading)",
+        subtitle: "Saturación sólida en monedas superpuestas, teoría cromática en dermis, Whip Shading, Smooth Shading y Dotwork.",
+        icon: "fa-fill-drip",
+        level: "Saturación y Volumen",
+        theory: [
+          {
+            heading: "Módulo 3.1: Relleno Sólido (Blackwork y Color Packing)",
+            badge: "Saturación",
+            content: `
+              <p class="mb-2">El objetivo del relleno es saturar el colágeno dérmico sin destruir la epidermis superior (evitando el <em>overworking</em> o "carne picada"):</p>
+              <ul class="space-y-2 text-zinc-300 list-disc pl-5">
+                <li><strong>Selección de Herramienta:</strong> Usa <code>M1</code> o <code>RM</code> gruesas (<code>1209M1</code>, <code>1213RM</code>) para áreas amplias y <code>Round Shader</code> (<code>1207RS</code>, <code>1209RS</code>) para llegar con precisión hasta la línea de contorno sin morder bordes con las esquinas de la Magnum.</li>
+                <li><strong>Técnica de "Monedas" Superpuestas:</strong> A un ángulo de 45° y voltaje medio (7.5–8.5 V), realiza movimientos circulares pequeños (3–5 mm de diámetro) superponiendo cada círculo sobre el anterior un <strong>60%</strong>. Avanza despacio dejando que la repetición sature en máximo 1 o 2 pasadas.</li>
+                <li><strong>Orden Cromático Obligatorio (De Oscuro a Claro):</strong>
+                  <br>1° Negro sólido y sombras profundas -> 2° Colores oscuros/medios (azul marino, violeta, verde, rojo) -> 3° Colores cálidos claros (naranja, amarillo, pastel) -> 4° Blanco puro al final.</li>
+                <li><strong>Tatuaje en Pieles Oscuras (Inclusividad):</strong> La melanina epidérmica actúa como un filtro cálido sobre la tinta dérmica. Evita tonos pastel muy claros que se verán apagados; prioriza alto contraste, negros sólidos y colores saturados profundos (rojos intensos, naranjas, esmeraldas).</li>
+              </ul>
+            `
+          },
+          {
+            heading: "Módulo 3.2: Las 3 Técnicas Fundamentales de Sombreado",
+            badge: "Degradados",
+            content: `
+              <div class="space-y-2.5">
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700">
+                  <div class="font-bold text-gold-400 text-xs">1. Whip Shading (Arrastre o Látigo)</div>
+                  <p class="text-xs text-zinc-300 mt-1">Con aguja <code>RL</code>, <code>RS</code> o <code>M1</code> a 7.5–8.5 V, clava en el borde oscuro y realiza un barrido rápido hacia afuera levantando la aguja progresivamente en el aire (<em>flicking</em>). Genera degradados con grano visible y carácter clásico.</p>
+                </div>
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700">
+                  <div class="font-bold text-gold-400 text-xs">2. Smooth Shading (Sombreado Suave Pendular)</div>
+                  <p class="text-xs text-zinc-300 mt-1">Con <code>Curved Magnum (RM)</code> a voltaje bajo-medio (6.0–7.2 V), ejecuta un vaivén pendular continuo entrando suave en el centro del arco y saliendo por ambos extremos en el aire. Produce transiciones tipo aerógrafo sin marcas.</p>
+                </div>
+                <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700">
+                  <div class="font-bold text-gold-400 text-xs">3. Dotwork (Puntillismo y Stippling)</div>
+                  <p class="text-xs text-zinc-300 mt-1">Con <code>03RL</code> o <code>05RL</code> a voltaje bajo (4.5–5.8 V), construye sombras por acumulación y densidad de puntos individuales. Mayor densidad = oscuridad; puntos espaciados = luz.</p>
+                </div>
+              </div>
+            `
+          }
+        ],
+        interactiveDiagramId: "shadingComparison",
+        videos: [
+          { title: "Cómo Hacer Rellenos Perfectos en la Piel Real | Técnicas", url: "http://www.youtube.com/watch?v=EL4Ml7gNvQ0", duration: "15 min" },
+          { title: "Puntillismo de Arrastre y Whip Shading: Secretos para tatuar", url: "http://www.youtube.com/watch?v=0TjxXfnHs70", duration: "12 min" },
+          { title: "Cómo tatuar un relleno perfecto paso a paso", url: "http://www.youtube.com/watch?v=Etlh1ypL9nA", duration: "14 min" }
+        ],
+        exercises: [
+          { id: "ex3_1", text: "Rellenar de negro sólido un cuadrado de 5x5 cm en piel sintética con 1209M1 y comprobar a contraluz que no pase ningún punto de luz." },
+          { id: "ex3_2", text: "Realizar 3 bandas de degradado (100% a 0%) aplicando Whip Shading, Smooth Shading pendular y Dotwork." },
+          { id: "ex3_3", text: "Sombreado de esfera 3D a color respetando estrictamente el orden de oscuro a claro y toque final blanco." }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "Parte 4: Tradicional",
+        title: "Parte 4: Estilo Tradicional (Old School y Neotradicional)",
+        subtitle: "La regla de los tercios, líneas audaces uniformes (Bold Will Hold), Spit Shading y evolución Neotradicional.",
+        icon: "fa-anchor",
+        level: "Estilos Clásicos",
+        theory: [
+          {
+            heading: "Módulo 4.1: Reglas del Tradicional Americano (Old School)",
+            badge: "Old School",
+            content: `
+              <p class="mb-2">Nacido bajo la máxima <em>"Bold Will Hold"</em> (lo audaz perdura), este estilo prioriza la legibilidad a distancia y el envejecimiento impecable:</p>
+              <ul class="space-y-2 text-zinc-300 list-disc pl-5">
+                <li><strong>La Regla de los Tercios:</strong> Todo diseño tradicional equilibra <strong>1/3 Negro Sólido</strong> (líneas y sombras profundas), <strong>1/3 Color Saturado</strong> en bloque y <strong>1/3 Piel Libre</strong> (espacio negativo que funciona como luz máxima).</li>
+                <li><strong>Líneas Gruesas y Uniformes:</strong> Uso de <code>1209RL</code>, <code>1211RL</code>, <code>1214RL</code> o <code>1207RS</code> manteniendo el <strong>mismo grosor</strong> en todo el diseño, ejecutadas en una sola pasada firme con stroke largo (≥ 4.0 mm).</li>
+                <li><strong>Paleta Clásica Limitada:</strong> Negro intenso, rojo bermellón, amarillo ocre/dorado, verde esmeralda y marrón/azul marino. Sin mezclas pastel.</li>
+              </ul>
+            `
+          },
+          {
+            heading: "Módulo 4.2: Spit Shading en Papel/Piel y Evolución al Neotradicional",
+            badge: "Neotradicional",
+            content: `
+              <p class="mb-2"><strong>Degradado Tradicional en Piel:</strong> No se usa greywash diluido. Clava una <code>1209M1</code> o <code>1209RS</code> cargada de negro puro justo en el borde interno de la línea y ejecuta un látigo corto y enérgico (1–2 cm) directo hacia la piel limpia. Luego satura el color pasando sobre el degradado negro y dejando el último tercio en piel desnuda.</p>
+              <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-700 text-xs space-y-1.5 mt-2">
+                <div class="font-bold text-gold-400">Evolución al Estilo Neotradicional:</div>
+                <p>• <strong>Línea Esculpida:</strong> Combina un contorno exterior muy grueso (<code>11RL–14RL</code>) con líneas interiores medias (<code>7RL</code>) y detalles delicados (<code>3RL–5RL</code>).</p>
+                <p>• <strong>Riqueza Cromática:</strong> Amplía la paleta con tonos tierra, magentas, turquesas, ocres y transiciones suaves entre colores cálidos y fríos.</p>
+                <p>• <strong>Composición Ilustrativa:</strong> Incorpora retratos estilizados, fauna expresiva, marcos Art Nouveau y volumen 3D suave con <code>Curved Magnum</code>.</p>
+              </div>
+            `
+          }
+        ],
+        interactiveDiagramId: "tradVsNeo",
+        videos: [
+          { title: "¿Neotradicional tattoo? Características básicas que lo componen", url: "http://www.youtube.com/watch?v=q84tsDRkd2k", duration: "11 min" },
+          { title: "Sesión completa de tatuaje Neotradicional: Diseño, líneas y color", url: "http://www.youtube.com/watch?v=X-pm1WkscUc", duration: "22 min" },
+          { title: "Contraste y valoración de líneas: Base del buen tattoo", url: "http://www.youtube.com/watch?v=243jk9LhWkA", duration: "13 min" }
+        ],
+        exercises: [
+          { id: "ex4_1", text: "Pintar un flash clásico (rosa, golondrina o daga) en papel acuarela de 300 g usando Spit Shading y respetando 1/3 negro, 1/3 color y 1/3 blanco." },
+          { id: "ex4_2", text: "Tatuar el flash Old School en piel sintética utilizando una única aguja 1211RL para todas las líneas y 1209M1 para sombra y color." },
+          { id: "ex4_3", text: "Rediseñar la misma pieza en clave Neotradicional aplicando valoración de líneas en 3 grosores y marco ornamental simétrico." }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "Parte 5: Black & Grey",
+        title: "Parte 5: Black and Grey (Escala de Grises y Volumen 3D)",
+        subtitle: "Sistema de dilución Greywash en 5 copas, Greywash vs Opaque Greys, los 5 elementos de la luz y uso del blanco.",
+        icon: "fa-circle-half-stroke",
+        level: "Sombra Avanzada",
+        theory: [
+          {
+            heading: "Módulo 5.1: Sistema Estándar de Dilución Greywash (5 Copas)",
+            badge: "Diluciones",
+            content: `
+              <p class="mb-2">Prepara tus tonos en copas medianas (#14 o #16) usando <strong>agua destilada estéril</strong> o <em>Shading Solution</em> (hamamelis + glicerina). <strong>Nunca uses agua del grifo.</strong></p>
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5 mb-2">
+                <li><strong>Copa 1 (100% Negro Puro):</strong> Sin diluir. Líneas estructurales, pupilas y sombras máximas.</li>
+                <li><strong>Copa 2 (70–80% Oscuro):</strong> 15–18 gotas de negro + solución. Transiciones profundas y <em>Core Shadow</em>.</li>
+                <li><strong>Copa 3 (40–50% Medio):</strong> 8–10 gotas de negro + solución. Modelado general y medios tonos.</li>
+                <li><strong>Copa 4 (10–20% Claro):</strong> 2–4 gotas de negro + solución. Veladuras suaves hacia la luz. <em>Nota: En piel fresca se ve rosado por el eritema; confía en tu fórmula y no repases en exceso.</em></li>
+                <li><strong>Copa 5 (100% Blanco Puro):</strong> Exclusivamente brillos finales al cierre de la sesión.</li>
+              </ul>
+              <p class="text-xs text-zinc-400"><strong>Greywash Transparente vs. Opaque Greys:</strong> El Greywash es translúcido y aprovecha el tono natural de la piel (ideal en pieles claras/medias). Los <em>Opaque Greys</em> contienen dióxido de titanio (blanco), cubren de forma sólida y son ideales en pieles oscuras, texturas de piedra/metal o cover-ups.</p>
+            `
+          },
+          {
+            heading: "Módulo 5.2: Anatomía de la Luz 3D y Uso Correcto del Blanco",
+            badge: "Volumen 3D",
+            content: `
+              <p class="mb-2">Para esculpir volumen tridimensional real, identifica los <strong>5 elementos de la luz</strong> en cualquier referencia: 1) <em>Highlight</em> (piel limpia), 2) <em>Midtone</em> (20–50%), 3) <em>Core Shadow</em> (banda más oscura en el objeto, 80–100%), 4) <em>Reflected Light</em> (franja sutil más clara en el borde inferior por rebote de luz desde el suelo) y 5) <em>Cast Shadow</em> (sombra proyectada bajo el objeto).</p>
+              <p><strong>Orden de trabajo recomendado:</strong> Avanza de <em>oscuro a claro</em> fijando primero los negros (100%) y sombras oscuras (80%) para no perder el stencil, y luego funde hacia la piel limpia con <code>Curved Magnum</code> (<code>0809RM</code> / <code>1011RM</code>). El blanco puro nunca sirve para aclarar un gris que quedó muy oscuro; aplícalo solo al final sobre piel virgen para destellos.</p>
+            `
+          }
+        ],
+        interactiveDiagramId: "greywashAndLight",
+        videos: [
+          { title: "Fórmula y 3 técnicas: Cómo tatuar sombras suaves con Greywash", url: "http://www.youtube.com/watch?v=Ijp6Pn54RfQ", duration: "14 min" },
+          { title: "Técnica profesional: Mezcla perfecta de tintas Black and Grey", url: "http://www.youtube.com/watch?v=urb6BLRRnp8", duration: "10 min" },
+          { title: "Así es como tatúo las sombras: Ángulos, voltaje y capas", url: "http://www.youtube.com/watch?v=-DP411WFwi4", duration: "17 min" },
+          { title: "Cómo hacer sombras paso a paso en piel sintética sin dañar", url: "http://www.youtube.com/watch?v=7qpywOEbsa8", duration: "15 min" }
+        ],
+        exercises: [
+          { id: "ex5_1", text: "Sombrear una esfera 3D de 7 cm sin contorno negro reproduciendo Highlight, Midtone, Core Shadow, Reflected Light y Cast Shadow." },
+          { id: "ex5_2", text: "Ejecutar un estudio de pliegues de tela (drapeado) con 1009RM a 6.5 V sin dejar escalones visibles entre copas." },
+          { id: "ex5_3", text: "Completar un cráneo en Black and Grey aplicando contraste extremo y toques finales de blanco puro." }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "Parte 6: Realismo",
+        title: "Parte 6: Realismo (Fotorealismo, Texturas y Retrato)",
+        subtitle: "Stencil topográfico, Bloodlining sin líneas negras, texturas de iris/poros/cabello, sesiones largas y fotografía CPL.",
+        icon: "fa-eye",
+        level: "Maestría Técnica",
+        theory: [
+          {
+            heading: "Módulo 6.1: Edición de Referencias y Stencil Topográfico",
+            badge: "Mapeo",
+            content: `
+              <p class="mb-2">En la fotografía realista no existen líneas de contorno: las formas surgen del contraste entre luz y sombra. Convierte tu foto de alta resolución a escala de grises y ajusta curvas para garantizar <strong>negros puros al 100%</strong> y <strong>blancos puros</strong>.</p>
+              <p>Construye un <strong>Stencil Topográfico (Posterizado)</strong> trazando líneas punteadas o discontinuas que delimiten las islas tonales (100%, 70%, 40%, 20% y 0% luz). Este mapa guía tu mano pero <em>nunca debe tatuarse como una línea oscura</em>.</p>
+            `
+          },
+          {
+            heading: "Módulo 6.2: Eliminación de Líneas (Bloodlining) y Capas Suaves",
+            badge: "Técnica",
+            content: `
+              <p class="mb-2">Antes de que la vaselina borre el calco morado, recorre las fronteras críticas con <code>0803RL</code> a 5.5–6.2 V usando <strong>agua destilada pura</strong> (<em>Bloodlining</em>, deja un leve rastro eritematoso temporal) o <strong>10% Greywash</strong> (<em>Ghostlining</em>).</p>
+              <p>Esculpe el volumen mediante <strong>Soft Layering</strong>: superposición paciente de veladuras ligeras con <code>0809RM</code> o <code>0813RM</code> (Bugpin Long Taper) a 6.0–6.8 V sin presionar, conservando la piel intacta durante sesiones largas.</p>
+            `
+          },
+          {
+            heading: "Módulo 6.3: Texturas Complejas, Sesiones Largas y Módulo Extra Pro",
+            badge: "Texturas & Pro",
+            content: `
+              <ul class="space-y-1.5 text-zinc-300 list-disc pl-5">
+                <li><strong>Ojos e Iris:</strong> Pupila 100% negra respetando el brillo corneal; fibras radiales con <code>0803RL</code>; sombra esférica suave (10–20%) en la esclerótica blanca bajo el párpado superior para dar volumen húmedo.</li>
+                <li><strong>Poros y Arrugas:</strong> Punteado irregular sutil a 4.8–5.5 V con <code>0803RL</code> integrado luego con veladura al 10%. Arrugas como cilindros (sombra en el surco + piel limpia en el borde elevado).</li>
+                <li><strong>Cabello y Pelaje:</strong> Masas generales de sombra con <code>RM</code> -> hebras direccionales curvas con <code>0805RL</code> -> brillos finales en blanco puro cruzando zonas oscuras.</li>
+                <li><strong>Gestión de Sesiones Largas (6–10 h):</strong> Avanza de abajo hacia arriba; si un área se inflama tras 45–60 min, déjala descansar y trabaja otra zona.</li>
+                <li><strong>Módulo Extra (Aftercare, Ergonomía y Foto CPL):</strong> Uso de parche dérmico transpirable (<em>Second Skin</em> 3–5 días) o lavado con jabón neutro + capa microscópica de pomada. Ajusta altura de camilla para mantener espalda recta y usa un <strong>filtro polarizador circular (CPL)</strong> en tu cámara para eliminar reflejos de vaselina y obtener negros puros en tu portafolio.</li>
+              </ul>
+            `
+          }
+        ],
+        interactiveDiagramId: "realismTextures",
+        videos: [
+          { title: "Masterclass de Retrato Realista: Sombreado suave con Greywash", url: "http://www.youtube.com/watch?v=IcuC0qfe-uk", duration: "25 min" },
+          { title: "Técnicas para tatuajes más realistas con Darwin Enríquez", url: "http://www.youtube.com/watch?v=LEJLuShhsUM", duration: "19 min" },
+          { title: "Cómo sombrear y dar profundidad realista a un ojo", url: "http://www.youtube.com/watch?v=W7IEMVCEuzs", duration: "14 min" }
+        ],
+        exercises: [
+          { id: "ex6_1", text: "Preparar digitalmente un mapa topográfico posterizado de un ojo realista sin líneas de contorno cerradas." },
+          { id: "ex6_2", text: "Ejecutar un ojo realista en piel sintética aplicando Bloodlining inicial, fibras de iris y sombreado esférico de esclerótica." },
+          { id: "ex6_3", text: "Proyecto Final A4: Composición realista combinando piel con poros, ojo y cabello/pelaje, fotografiada sin reflejos." }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "Parte 7: Cover-ups & SOS",
+        title: "Parte 7: Coberturas, Correcciones y Resolución en Vivo",
+        subtitle: "Física del Cover-up, estrategia de Blast-over, rescate de blowouts y protocolo clínico de problemas en cabina.",
+        icon: "fa-kit-medical",
+        level: "Clínica en Cabina",
+        theory: [
+          {
+            heading: "Módulo 7.1: Correcciones, Cover-ups (Coberturas) y Blast-overs",
+            badge: "Coberturas",
+            content: `
+              <ul class="space-y-2 text-zinc-300 list-disc pl-5">
+                <li><strong>La Física del Cover-up (Por qué el blanco no tapa al negro):</strong> La tinta vive alojada en la dermis debajo de una epidermis semitransparente. Inyectar blanco o colores claros sobre negro viejo los mezcla en el mismo plano generando una mancha grisácea sucia. Solo tonos <strong>más oscuros y densos</strong> (negro sólido, azul marino profundo, violeta oscuro, verde bosque) cubren eficazmente.</li>
+                <li><strong>Estrategia de Cover-up:</strong> 1) <em>Redirección del punto focal</em> (coloca los detalles nítidos y luces en piel limpia adyacente, y las sombras densas sobre el tatuaje viejo); 2) <em>Texturas orgánicas</em> (plumas, pétalos, escamas, humo); 3) <em>Escala 2x a 3x</em> mayor que el diseño original.</li>
+                <li><strong>Blast-over:</strong> Superponer un diseño audaz de alto contraste (Blackwork o Tradicional con líneas ultra gruesas <code>14RL/18RS</code>) directamente encima del tatuaje antiguo sin intentar borrarlo por completo, dejándolo como textura fantasma de fondo.</li>
+                <li><strong>Rescate de Blowouts y Touch-ups:</strong> Nunca tapes una expansión con tinta color piel; engrosa estratégicamente el contorno exterior o integra una sombra suave hacia afuera. Para retoques de caída de tinta (<em>dropout</em>), espera siempre mínimo 4 semanas a que cicatrice la epidermis.</li>
+              </ul>
+            `
+          },
+          {
+            heading: "Módulo 7.2: Resolución de Problemas en Vivo (Troubleshooting)",
+            badge: "SOS Cabina",
+            content: `
+              <p class="mb-3">Ante cualquier imprevisto en cabina, <strong>detente 5 segundos y diagnostica la causa raíz</strong> antes de volver a pasar la aguja. Utiliza nuestro simulador interactivo en la pestaña de diagramas o el botón <strong>SOS Cabina en Vivo</strong> del menú lateral para consultar protocolos inmediatos ante rechazo de tinta, pérdida de stencil, sangrado excesivo o síncope vasovagal.</p>
+            `
+          }
+        ],
+        interactiveDiagramId: "coverupAndTroubleshoot",
+        videos: [
+          { title: "Cómo hacer un Cover-up Tattoo paso a paso", url: "http://www.youtube.com/watch?v=w-fNF8BgNiA", duration: "16 min" },
+          { title: "Guía básica para obtener un Cover-up perfecto", url: "http://www.youtube.com/watch?v=Rp8Ys4C9TRI", duration: "13 min" },
+          { title: "Problemas al tatuar líneas y cómo solucionarlos en vivo", url: "http://www.youtube.com/watch?v=7B-uMjcqKFE", duration: "12 min" }
+        ],
+        exercises: [
+          { id: "ex7_1", text: "Diseñar sobre papel vegetal o Procreate un Cover-up orgánico sobre un tribal negro desviando el punto focal hacia piel limpia." },
+          { id: "ex7_2", text: "Simulacro de emergencia: borrar la mitad de un stencil en piel sintética y reconstruirlo a mano alzada con marcador quirúrgico." }
+        ]
+      }
+    ];
+
+    // Datos del Diagnóstico Rápido en Cabina
+    const troubleshootingCases = [
+      {
+        id: "no_ink",
+        title: "La tinta no entra / La piel escupe el pigmento",
+        icon: "fa-droplet-slash",
+        causes: [
+          "Falta de estiramiento firme en 3 puntos (la piel rebota como trampolín).",
+          "Ángulo de máquina demasiado acostado (< 30°).",
+          "Punta de la aguja doblada (rozaste el fondo de la copa) o obstruida con vaselina.",
+          "Piel ya excesivamente inflamada o saturada de líquido."
+        ],
+        solutions: [
+          "Reajusta tu mano no dominante y tensa firmemente en triángulo.",
+          "Corrige la inclinación de la máquina entre 45° y 60°.",
+          "Enjuaga la aguja en agua destilada o cambia el cartucho por uno nuevo.",
+          "Si la zona está hinchada, déjala descansar 20 minutos y avanza en otra área."
+        ]
+      },
+      {
+        id: "lost_stencil",
+        title: "El stencil se borró a mitad de la sesión",
+        icon: "fa-eraser",
+        causes: [
+          "Tiempo de secado inicial insuficiente (menos de 10 minutos).",
+          "Exceso de vaselina o arrastre fuerte al limpiar con papel.",
+          "Tatuar de arriba hacia abajo apoyando la mano sobre el calco fresco."
+        ],
+        solutions: [
+          "¡No adivines! Si queda una sombra tenue, fíjala de inmediato con Bloodlining (agua destilada) o 10% Greywash.",
+          "Reconstruye las líneas guía a mano alzada usando un marcador quirúrgico estéril (Skin Marker) mirando tu referencia.",
+          "Limpia siempre dando toques suaves de presión con el papel absorbente, sin frotar."
+        ]
+      },
+      {
+        id: "blowout",
+        title: "Aparece un halo azulado expandido (Blowout)",
+        icon: "fa-burst",
+        causes: [
+          "Penetración excesiva alcanzando la hipodermis (> 2.5 mm).",
+          "Piel extremadamente fina (muñeca interna, cuello, costillas) trabajada con voltaje muy alto o ángulo muy inclinado."
+        ],
+        solutions: [
+          "Reduce inmediatamente la profundidad y el voltaje (baja 0.5–1.0 V) y endereza ligeramente el ángulo hacia 60°.",
+          "No intentes tapar el halo con tinta color piel.",
+          "Para disimularlo, engrosa estratégicamente todo el contorno exterior (valoración de línea) o integra una sombra suave hacia afuera."
+        ]
+      },
+      {
+        id: "spitting",
+        title: "La aguja escupe o salpica tinta en exceso",
+        icon: "fa-spray-can",
+        causes: [
+          "Cartucho mal encajado o membrana interna defectuosa.",
+          "Voltaje demasiado alto para una tinta muy líquida.",
+          "Empujar la aguja hacia adelante en contra de su ángulo de inclinación."
+        ],
+        solutions: [
+          "Verifica que el cartucho esté girado y bloqueado hasta el tope en el grip.",
+          "Baja 0.5 V o cambia a una tinta con mayor cuerpo.",
+          "Asegúrate de tirar del trazo hacia ti siguiendo la inclinación natural de la aguja."
+        ]
+      },
+      {
+        id: "bleeding",
+        title: "Sangrado excesivo o exudado abundante de plasma",
+        icon: "fa-kit-medical",
+        causes: [
+          "Profundidad excesiva o demasiadas pasadas sobre el mismo punto.",
+          "Cliente ingirió alcohol, aspirina, ibuprofeno o exceso de cafeína previamente.",
+          "Zona muy vascularizada o piel fatigada tras varias horas."
+        ],
+        solutions: [
+          "Reduce ligeramente la salida/profundidad de la aguja y trabaja por capas rápidas.",
+          "Aplica una compresa fría con solución de jabón verde diluido y presiona suavemente 60 segundos con papel limpio.",
+          "Cambia de zona para dar descanso vascular al tejido."
+        ]
+      },
+      {
+        id: "syncope",
+        title: "Cliente mareado, pálido o sudando frío (Síncope)",
+        icon: "fa-heart-pulse",
+        causes: [
+          "Bajada brusca de tensión arterial (síncope vasovagal) por nervios, dolor o haber acudido en ayunas."
+        ],
+        solutions: [
+          "1. Detén la máquina de inmediato y retírala de la piel.",
+          "2. Recuesta al cliente completamente horizontal en la camilla y eleva sus piernas ~30 cm.",
+          "3. Proporciona una bebida azucarada o caramelo y aplica un paño frío húmedo en frente y nuca.",
+          "4. Ventila la cabina y espera 10–15 minutos hasta que recupere color antes de decidir continuar."
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // ESTADO GLOBAL Y LOCALSTORAGE
+    // =========================================================================
+    let state = {
+      activeModuleId: 1,
+      activeTab: 'theory', // 'theory' | 'diagrams' | 'videos' | 'exercises'
+      completedExercises: JSON.parse(localStorage.getItem('inkmastery_completed') || '{}'),
+      activeVideoIndex: 0,
+      // Estados para simuladores interactivos
+      needleDepth: 1.7,
+      selectedNeedle: 'RL',
+      simVoltage: 8.0,
+      simSpeed: 5,
+      selectedCup: 2,
+      coverMode: 'coverup',
+      activeTroubleId: 'no_ink'
+    };
+
+    function extractYouTubeId(url) {
+      const match = url.match(/(?:v=|\/embed\/|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      return match ? match[1] : '';
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('inkmastery_completed', JSON.stringify(state.completedExercises));
+        updateGlobalProgressUI();
+      } catch (err) {
+        console.error('Error guardando progreso:', err);
+      }
+    }
+
+    function resetCourseProgress() {
+      state.completedExercises = {};
+      saveProgress();
+      renderMainContent();
+      showToast('Progreso del curso reiniciado');
+    }
+
+    // =========================================================================
+    // RENDERIZADO DE NAVEGACIÓN Y PROGRESO
+    // =========================================================================
+    function getTotalExercisesCount() {
+      return courseData.reduce((acc, mod) => acc + mod.exercises.length, 0);
+    }
+
+    function getCompletedExercisesCount() {
+      return Object.values(state.completedExercises).filter(Boolean).length;
+    }
+
+    function updateGlobalProgressUI() {
+      const total = getTotalExercisesCount();
+      const done = getCompletedExercisesCount();
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('globalProgressText').textContent = `${pct}% (${done}/${total})`;
+      document.getElementById('globalProgressBar').style.width = `${pct}%`;
+      document.getElementById('mobileProgressBadge').textContent = `${pct}%`;
+      renderSidebar();
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('moduleNav');
+      nav.innerHTML = courseData.map(mod => {
+        const isActive = mod.id === state.activeModuleId;
+        const modDone = mod.exercises.filter(ex => state.completedExercises[ex.id]).length;
+        const modTotal = mod.exercises.length;
+        const isCompleted = modDone === modTotal && modTotal > 0;
+
+        return `
+          <button onclick="selectModule(${mod.id})"
+            class="w-full text-left px-3 py-2.5 rounded-xl transition flex items-center justify-between gap-2.5 ${
+              isActive
+                ? 'bg-gradient-to-r from-gold-500/20 to-gold-500/5 border border-gold-500/40 text-white'
+                : 'hover:bg-obsidian-800 text-zinc-400 hover:text-zinc-200 border border-transparent'
+            }">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-xs ${
+                isCompleted
+                  ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                  : isActive
+                    ? 'bg-gold-500 text-obsidian-950 font-bold'
+                    : 'bg-obsidian-800 text-zinc-400'
+              }">
+                ${isCompleted ? '<i class="fa-solid fa-check"></i>' : `<i class="fa-solid ${mod.icon}"></i>`}
+              </div>
+              <div class="truncate">
+                <div class="text-xs font-bold truncate ${isActive ? 'text-gold-400' : 'text-zinc-200'}">${mod.shortTitle}</div>
+                <div class="text-[11px] text-zinc-500 truncate">${mod.level}</div>
+              </div>
+            </div>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+              isCompleted ? 'bg-emerald-500/15 text-emerald-400' : 'bg-obsidian-800 text-zinc-400'
+            }">
+              ${modDone}/${modTotal}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectModule(id, tab = 'theory') {
+      state.activeModuleId = id;
+      state.activeTab = tab;
+      state.activeVideoIndex = 0;
+      closeMobileSidebar();
+      renderSidebar();
+      renderMainContent();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectVideo(idx) {
+      state.activeVideoIndex = idx;
+      renderMainContent();
+    }
+
+    function setTab(tab) {
+      state.activeTab = tab;
+      renderMainContent();
+    }
+
+    function toggleExercise(exId) {
+      state.completedExercises[exId] = !state.completedExercises[exId];
+      saveProgress();
+      renderMainContent();
+      if (state.completedExercises[exId]) {
+        showToast('¡Ejercicio marcado como completado!');
+      }
+    }
+
+    // =========================================================================
+    // DIAGRAMAS VISUALES INTERACTIVOS (SVG + CONTROLES EN VIVO)
+    // =========================================================================
+    function renderInteractiveDiagram(diagramId) {
+      // 1. PARTE 1: Simulador de Profundidad en Capas de la Piel + Selector de Agujas
+      if (diagramId === 'skinAndNeedles') {
+        const d = state.needleDepth;
+        let statusColor = '#10b981';
+        let statusTitle = 'PROFUNDIDAD IDEAL (1.5 – 2.0 mm) • DERMIS';
+        let statusDesc = 'El pigmento queda alojado de forma estable en la dermis. Los macrófagos lo fijan de por vida con nitidez.';
+        if (d < 1.2) {
+          statusColor = '#f59e0b';
+          statusTitle = 'DEMASIADO SUPERFICIAL (< 1.2 mm) • EPIDERMIS';
+          statusDesc = 'Riesgo de Ink Dropout: la tinta se perderá durante la descamación natural de la piel en 28 días.';
+        } else if (d > 2.2) {
+          statusColor = '#ef4444';
+          statusTitle = 'DEMASIADO PROFUNDO (> 2.2 mm) • HIPODERMIS';
+          statusDesc = 'Riesgo de Blowout: la tinta se expande sin control en el tejido graso creando manchas borrosas y cicatriz.';
+        }
+
+        const needleTipY = 75 + (d * 52); // Mapeo visual en SVG
+
+        const needleDetails = {
+          RL: { name: 'Round Liner (RL)', desc: 'Puntas agrupadas muy cerradas hacia el centro en círculo. Flujo concentrado para líneas nítidas y contornos.', use: 'Contornos, Fineline, Detalles' },
+          RS: { name: 'Round Shader (RS)', desc: 'Puntas paralelas agrupadas en círculo más abierto. Permite mayor dispersión de tinta sin cortar tanto.', use: 'Líneas muy gruesas, Relleno estrecho, Sombras' },
+          M1: { name: 'Magnum Plana (M1)', desc: 'Dos filas rectas intercaladas en zig-zag. Gran capacidad de carga de pigmento por pasada.', use: 'Relleno sólido (Color Packing / Blackwork)' },
+          RM: { name: 'Curved Magnum (RM)', desc: 'Dos filas intercaladas con perfil en arco curvo. Sus bordes redondeados evitan rayar la piel.', use: 'Degradados suaves, Realismo, Retrato' }
+        };
+        const nd = needleDetails[state.selectedNeedle];
+
+        return `
+          <div class="space-y-6">
+            <!-- Simulador de Profundidad -->
+            <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
+              <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+                <div>
+                  <h4 class="font-bold text-white text-base"><i class="fa-solid fa-layer-group text-gold-400 mr-2"></i>Simulador Interactivo: Profundidad de la Aguja en la Piel</h4>
+                  <p class="text-xs text-zinc-400">Desliza el control para observar qué ocurre en cada capa cutánea</p>
+                </div>
+                <div class="bg-obsidian-950 px-4 py-2 rounded-xl border border-obsidian-700 flex items-center gap-3">
+                  <label class="text-xs font-semibold text-zinc-300">Profundidad:</label>
+                  <input type="range" min="0.4" max="3.0" step="0.1" value="${d}" oninput="updateNeedleDepth(this.value)" class="w-32 sm:w-40 cursor-pointer" />
+                  <span class="text-sm font-extrabold text-gold-400 w-14 text-right">${d.toFixed(1)} mm</span>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 lg:grid-cols-5 gap-5 items-center">
+                <div class="lg:col-span-3 bg-obsidian-950 rounded-xl p-3 border border-obsidian-800">
+                  <svg viewBox="0 0 500 260" class="w-full h-auto">
+                    <!-- Epidermis -->
+                    <rect x="30" y="75" width="440" height="42" fill="#d99b82" rx="4" />
+                    <text x="42" y="100" fill="#27130c" font-size="11" font-weight="bold">EPIDERMIS (0.1 – 0.5 mm)</text>
+                    <!-- Dermis (Zona Ideal) -->
+                    <rect x="30" y="117" width="440" height="78" fill="#b86b58" />
+                    <rect x="30" y="145" width="440" height="34" fill="#10b981" fill-opacity="0.22" stroke="#10b981" stroke-dasharray="4 3" />
+                    <text x="42" y="136" fill="#fff" font-size="11" font-weight="bold">DERMIS</text>
+                    <text x="42" y="166" fill="#6ee7b7" font-size="11" font-weight="bold">ZONA OBJETIVO IDEAL (1.5 – 2.0 mm)</text>
+                    <!-- Hipodermis -->
+                    <rect x="30" y="195" width="440" height="52" fill="#eab308" fill-opacity="0.35" rx="4" />
+                    <text x="42" y="225" fill="#fef08a" font-size="11" font-weight="bold">HIPODERMIS / TEJIDO GRASO (> 2.5 mm)</text>
+
+                    <!-- Efecto de tinta según profundidad -->
+                    ${d < 1.2 ? `
+                      <circle cx="290" cy="95" r="7" fill="#18181b" opacity="0.8" />
+                      <circle cx="282" cy="92" r="4" fill="#18181b" opacity="0.6" />
+                      <circle cx="298" cy="93" r="4" fill="#18181b" opacity="0.6" />
+                    ` : d <= 2.2 ? `
+                      <ellipse cx="290" cy="${needleTipY}" rx="12" ry="9" fill="#09090b" />
+                      <circle cx="290" cy="${needleTipY}" r="16" fill="#10b981" opacity="0.25" />
+                    ` : `
+                      <ellipse cx="290" cy="218" rx="42" ry="18" fill="#09090b" opacity="0.75" />
+                      <ellipse cx="290" cy="218" rx="58" ry="24" fill="#3b82f6" opacity="0.28" />
+                    `}
+
+                    <!-- Boquilla del Cartucho y Aguja -->
+                    <rect x="276" y="10" width="28" height="52" rx="4" fill="#52525b" stroke="#a1a1aa" stroke-width="1.5" />
+                    <polygon points="282,62 298,62 294,75 286,75" fill="#71717a" />
+                    <line x1="290" y1="75" x2="290" y2="${needleTipY}" stroke="#e4e4e7" stroke-width="3" stroke-linecap="round" />
+                    <circle cx="290" cy="${needleTipY}" r="3.5" fill="${statusColor}" />
+                  </svg>
+                </div>
+
+                <div class="lg:col-span-2 bg-obsidian-950 p-4 rounded-xl border-l-4" style="border-color: ${statusColor}">
+                  <div class="text-xs font-extrabold uppercase tracking-wider mb-1.5" style="color: ${statusColor}">${statusTitle}</div>
+                  <p class="text-xs text-zinc-300 leading-relaxed mb-3">${statusDesc}</p>
+                  <div class="text-[11px] text-zinc-400 bg-obsidian-900 p-2.5 rounded-lg border border-obsidian-800">
+                    <strong>Tip de calibración:</strong> Saca la aguja 2.0–2.5 mm fuera del cartucho para ver siempre la punta entrar en la piel sin apoyar el plástico.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Comparativa Interactiva de Agujas -->
+            <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
+              <h4 class="font-bold text-white text-base mb-3"><i class="fa-solid fa-syringe text-gold-400 mr-2"></i>Explorador de Configuración de Agujas</h4>
+              <div class="flex flex-wrap gap-2 mb-4">
+                ${['RL', 'RS', 'M1', 'RM'].map(type => `
+                  <button onclick="selectNeedleType('${type}')" class="px-4 py-2 rounded-xl text-xs font-bold transition ${
+                    state.selectedNeedle === type
+                      ? 'bg-gold-500 text-obsidian-950'
+                      : 'bg-obsidian-950 text-zinc-300 border border-obsidian-700 hover:border-gold-500/50'
+                  }">${type}</button>
+                `).join('')}
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+                <div class="flex justify-center">
+                  <svg viewBox="0 0 160 120" class="w-40 h-28">
+                    <circle cx="80" cy="60" r="46" fill="#18181c" stroke="#3f3f46" stroke-width="2" />
+                    ${state.selectedNeedle === 'RL' ? `
+                      <circle cx="80" cy="60" r="4" fill="#fbbf24" />
+                      <circle cx="80" cy="49" r="4" fill="#fbbf24" />
+                      <circle cx="80" cy="71" r="4" fill="#fbbf24" />
+                      <circle cx="69" cy="54" r="4" fill="#fbbf24" />
+                      <circle cx="91" cy="54" r="4" fill="#fbbf24" />
+                      <circle cx="69" cy="66" r="4" fill="#fbbf24" />
+                      <circle cx="91" cy="66" r="4" fill="#fbbf24" />
+                    ` : state.selectedNeedle === 'RS' ? `
+                      <circle cx="80" cy="40" r="4.5" fill="#fbbf24" />
+                      <circle cx="80" cy="80" r="4.5" fill="#fbbf24" />
+                      <circle cx="60" cy="60" r="4.5" fill="#fbbf24" />
+                      <circle cx="100" cy="60" r="4.5" fill="#fbbf24" />
+                      <circle cx="66" cy="46" r="4.5" fill="#fbbf24" />
+                      <circle cx="94" cy="46" r="4.5" fill="#fbbf24" />
+                      <circle cx="66" cy="74" r="4.5" fill="#fbbf24" />
+                      <circle cx="94" cy="74" r="4.5" fill="#fbbf24" />
+                    ` : state.selectedNeedle === 'M1' ? `
+                      ${[52, 66, 80, 94, 108].map(x => `<circle cx="${x}" cy="53" r="4" fill="#fbbf24" />`).join('')}
+                      ${[59, 73, 87, 101].map(x => `<circle cx="${x}" cy="67" r="4" fill="#fbbf24" />`).join('')}
+                    ` : `
+                      <circle cx="52" cy="62" r="4" fill="#fbbf24" />
+                      <circle cx="66" cy="54" r="4" fill="#fbbf24" />
+                      <circle cx="80" cy="50" r="4" fill="#fbbf24" />
+                      <circle cx="94" cy="54" r="4" fill="#fbbf24" />
+                      <circle cx="108" cy="62" r="4" fill="#fbbf24" />
+                      <circle cx="59" cy="72" r="4" fill="#fbbf24" />
+                      <circle cx="73" cy="66" r="4" fill="#fbbf24" />
+                      <circle cx="87" cy="66" r="4" fill="#fbbf24" />
+                      <circle cx="101" cy="72" r="4" fill="#fbbf24" />
+                    `}
+                  </svg>
+                </div>
+                <div class="md:col-span-2">
+                  <h5 class="font-bold text-gold-400 text-sm">${nd.name}</h5>
+                  <p class="text-xs text-zinc-300 mt-1">${nd.desc}</p>
+                  <div class="mt-2.5 inline-block text-[11px] px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-300 border border-gold-500/30">
+                    <strong>Uso principal:</strong> ${nd.use}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 2. PARTE 2: Simulador de Voltaje vs Velocidad de Mano
+      if (diagramId === 'lineSimulator') {
+        const v = state.simVoltage;
+        const s = state.simSpeed;
+        const ratio = v / s; // Ideal alrededor de 1.3 a 1.8
+
+        let resultTitle = 'EQUILIBRIO ÓPTIMO • LÍNEA SÓLIDA Y NÍTIDA';
+        let resultColor = '#10b981';
+        let resultDesc = 'Cada impacto de la aguja se superpone limpiamente con el anterior a 1.5–2 mm. Saturación en una pasada.';
+        if (ratio < 1.15) {
+          resultTitle = 'VOLTAJE BAJO PARA ESA VELOCIDAD • LÍNEA PUNTEADA';
+          resultColor = '#f59e0b';
+          resultDesc = 'Mueves la mano más rápido de lo que golpea la aguja. Quedarán puntos separados y huecos al cicatrizar.';
+        } else if (ratio > 2.0) {
+          resultTitle = 'VOLTAJE ALTO / MANO LENTA • SOBRETRABAJO Y BLOWOUT';
+          resultColor = '#ef4444';
+          resultDesc = 'La aguja perfora demasiadas veces el mismo milímetro, rasgando la epidermis y expandiendo la tinta.';
+        }
+
+        return `
+          <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 space-y-5">
+            <div>
+              <h4 class="font-bold text-white text-base"><i class="fa-solid fa-gauge-high text-gold-400 mr-2"></i>Simulador Interactivo: Voltaje (V) vs. Velocidad de Mano</h4>
+              <p class="text-xs text-zinc-400">Ajusta ambos parámetros para ver cómo afecta la sincronía al trazo sobre la dermis</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-800">
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-zinc-300 font-semibold">Voltaje de Fuente (Golpes/seg)</span>
+                  <span class="text-gold-400 font-bold">${v.toFixed(1)} V</span>
+                </div>
+                <input type="range" min="5.0" max="10.5" step="0.5" value="${v}" oninput="updateLineSim('v', this.value)" class="w-full" />
+              </div>
+              <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-800">
+                <div class="flex justify-between text-xs mb-1.5">
+                  <span class="text-zinc-300 font-semibold">Velocidad de Desplazamiento</span>
+                  <span class="text-gold-400 font-bold">Nivel ${s} / 10</span>
+                </div>
+                <input type="range" min="2" max="9" step="1" value="${s}" oninput="updateLineSim('s', this.value)" class="w-full" />
+              </div>
+            </div>
+
+            <!-- Vista previa del trazo -->
+            <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+              <div class="text-[11px] uppercase tracking-wider text-zinc-500 mb-2">Simulación visual del trazo cicatrizado:</div>
+              <svg viewBox="0 0 500 70" class="w-full h-16 bg-[#e7c5b4] rounded-lg">
+                ${ratio < 1.15 ? `
+                  <line x1="30" y1="35" x2="470" y2="35" stroke="#18181b" stroke-width="5" stroke-dasharray="6 9" stroke-linecap="round" />
+                ` : ratio <= 2.0 ? `
+                  <line x1="30" y1="35" x2="470" y2="35" stroke="#09090b" stroke-width="6" stroke-linecap="round" />
+                ` : `
+                  <line x1="30" y1="35" x2="470" y2="35" stroke="#1e293b" stroke-width="18" opacity="0.35" stroke-linecap="round" />
+                  <line x1="30" y1="35" x2="470" y2="35" stroke="#09090b" stroke-width="8" stroke-linecap="round" />
+                `}
+              </svg>
+              <div class="mt-3 p-3 rounded-xl border-l-4 bg-obsidian-900" style="border-color: ${resultColor}">
+                <div class="text-xs font-extrabold" style="color: ${resultColor}">${resultTitle}</div>
+                <p class="text-xs text-zinc-300 mt-1">${resultDesc}</p>
+              </div>
+            </div>
+
+            <!-- Esquema Whipping In / Out -->
+            <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+              <div class="text-xs font-bold text-gold-400 mb-2">Esquema Técnico de Empalme Invisible (Whipping Out / Whipping In)</div>
+              <svg viewBox="0 0 500 95" class="w-full h-24">
+                <line x1="20" y1="65" x2="480" y2="65" stroke="#52525b" stroke-width="2" />
+                <defs>
+                  <linearGradient id="gradOut" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fbbf24" stop-opacity="1" />
+                    <stop offset="100%" stop-color="#fbbf24" stop-opacity="0.1" />
+                  </linearGradient>
+                  <linearGradient id="gradIn" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="1" />
+                  </linearGradient>
+                </defs>
+                <!-- Tramo A -->
+                <path d="M 40 65 L 220 65 Q 260 65 290 30" fill="none" stroke="url(#gradOut)" stroke-width="5" stroke-linecap="round" />
+                <text x="80" y="52" fill="#fbbf24" font-size="11" font-weight="bold">1. Tramo A + Whip Out (Salida en rampa)</text>
+                <!-- Tramo B -->
+                <path d="M 225 32 Q 255 68 295 68 L 460 68" fill="none" stroke="url(#gradIn)" stroke-width="5" stroke-linecap="round" />
+                <text x="275" y="86" fill="#38bdf8" font-size="11" font-weight="bold">2. Whip In (Entrada sobre desvanecido)</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+
+      // 3. PARTE 3: Diagrama de Relleno en Monedas y Sombreado
+      if (diagramId === 'shadingComparison') {
+        return `
+          <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 space-y-5">
+            <h4 class="font-bold text-white text-base"><i class="fa-solid fa-swatchbook text-gold-400 mr-2"></i>Esquemas de Movimiento: Relleno Sólido y Sombreado</h4>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+                <div class="text-xs font-bold text-gold-400 mb-2">1. Técnica de "Monedas" Superpuestas (60%)</div>
+                <svg viewBox="0 0 260 110" class="w-full h-28 bg-obsidian-900 rounded-lg">
+                  ${[45, 70, 95, 120, 145, 170, 195].map((cx, i) => `
+                    <circle cx="${cx}" cy="55" r="24" fill="#fbbf24" fill-opacity="0.14" stroke="#fbbf24" stroke-width="1.5" />
+                  `).join('')}
+                  <path d="M 45 55 L 210 55" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3" />
+                  <polygon points="210,51 220,55 210,59" fill="#fff" />
+                </svg>
+                <p class="text-xs text-zinc-400 mt-2">Círculos pequeños de 3–5 mm superpuestos al 60% a 45° de inclinación para saturar sin dejar parches.</p>
+              </div>
+
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+                <div class="text-xs font-bold text-gold-400 mb-2">2. Movimiento Pendular (Smooth Shading)</div>
+                <svg viewBox="0 0 260 110" class="w-full h-28 bg-obsidian-900 rounded-lg">
+                  <line x1="20" y1="80" x2="240" y2="80" stroke="#71717a" stroke-width="2" />
+                  <path d="M 55 30 Q 130 98 205 30" fill="none" stroke="#38bdf8" stroke-width="3" stroke-linecap="round" />
+                  <polygon points="52,35 55,24 62,33" fill="#38bdf8" />
+                  <polygon points="198,33 205,24 208,35" fill="#38bdf8" />
+                  <text x="72" y="22" fill="#bae6fd" font-size="10">Entrada y salida aérea sin frenar</text>
+                </svg>
+                <p class="text-xs text-zinc-400 mt-2">El cartucho Curved Magnum (RM) entra suave en el centro del arco y sale al aire en ambos extremos.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. PARTE 4: Tradicional vs Neotradicional
+      if (diagramId === 'tradVsNeo') {
+        return `
+          <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 space-y-4">
+            <h4 class="font-bold text-white text-base"><i class="fa-solid fa-scale-balanced text-gold-400 mr-2"></i>La Regla de los Tercios en Estilo Tradicional</h4>
+            <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+              <div class="grid grid-cols-3 h-14 rounded-xl overflow-hidden border border-obsidian-700 text-xs font-extrabold">
+                <div class="bg-black text-white flex items-center justify-center">1/3 NEGRO SÓLIDO</div>
+                <div class="bg-red-600 text-white flex items-center justify-center">1/3 COLOR PURO</div>
+                <div class="bg-[#e5c2ad] text-obsidian-950 flex items-center justify-center">1/3 PIEL LIBRE</div>
+              </div>
+              <p class="text-xs text-zinc-300 mt-3">Esta proporción garantiza que el tatuaje mantenga legibilidad y contraste incluso 30 años después de haberse realizado.</p>
+            </div>
+          </div>
+        `;
+      }
+
+      // 5. PARTE 5: Mezclador Interactivo de Greywash (5 Copas) + Esfera de Luz 3D
+      if (diagramId === 'greywashAndLight') {
+        const cups = [
+          { id: 1, name: 'Copa 1: Negro Puro (100%)', drops: '100% Tinta negra sin diluir', bg: '#09090b', text: '#fff', desc: 'Líneas estructurales, pupilas y puntos de máxima profundidad.' },
+          { id: 2, name: 'Copa 2: Tono Oscuro (70–80%)', drops: '15–18 gotas negro + solución', bg: '#27272a', text: '#fff', desc: 'Transiciones desde el negro puro y sombras principales (Core Shadow).' },
+          { id: 3, name: 'Copa 3: Tono Medio (40–50%)', drops: '8–10 gotas negro + solución', bg: '#52525b', text: '#fff', desc: 'Modelado volumétrico general y medios tonos de transición.' },
+          { id: 4, name: 'Copa 4: Tono Claro (10–20%)', drops: '2–4 gotas negro + solución', bg: '#a1a1aa', text: '#09090b', desc: 'Veladuras suaves cercanas a la luz y poros. En piel fresca se ve rosado.' },
+          { id: 5, name: 'Copa 5: Blanco Puro (100%)', drops: '100% Tinta blanca pura', bg: '#fafafa', text: '#09090b', desc: 'Exclusivamente brillos finales (Highlights) al terminar la sesión.' }
+        ];
+        const activeCup = cups.find(c => c.id === state.selectedCup);
+
+        return `
+          <div class="space-y-6">
+            <!-- Mezclador 5 Copas -->
+            <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
+              <h4 class="font-bold text-white text-base mb-1"><i class="fa-solid fa-droplet text-gold-400 mr-2"></i>Sistema Interactivo de 5 Copas (Greywash)</h4>
+              <p class="text-xs text-zinc-400 mb-4">Haz clic en cada copa para ver su fórmula exacta de gotas y aplicación</p>
+              <div class="grid grid-cols-5 gap-2 sm:gap-4 mb-4">
+                ${cups.map(c => `
+                  <button onclick="selectCup(${c.id})" class="flex flex-col items-center p-2.5 rounded-xl border transition ${
+                    state.selectedCup === c.id ? 'border-gold-400 bg-obsidian-800 scale-105' : 'border-obsidian-800 bg-obsidian-950 hover:border-zinc-600'
+                  }">
+                    <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-full border-2 border-zinc-500 shadow-inner mb-2" style="background-color: ${c.bg}"></div>
+                    <span class="text-[11px] font-bold text-zinc-200">Copa ${c.id}</span>
+                  </button>
+                `).join('')}
+              </div>
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-gold-500/30">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                  <span class="font-bold text-gold-400 text-sm">${activeCup.name}</span>
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-obsidian-800 text-zinc-200 font-semibold">${activeCup.drops}</span>
+                </div>
+                <p class="text-xs text-zinc-300">${activeCup.desc}</p>
+              </div>
+            </div>
+
+            <!-- Anatomía de la Luz 3D -->
+            <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
+              <h4 class="font-bold text-white text-base mb-3"><i class="fa-solid fa-sun text-gold-400 mr-2"></i>Los 5 Elementos de la Luz en Volumen 3D</h4>
+              <div class="bg-obsidian-950 p-3 rounded-xl border border-obsidian-800">
+                <svg viewBox="0 0 520 220" class="w-full h-auto">
+                  <defs>
+                    <radialGradient id="sphere3d" cx="35%" cy="32%" r="65%">
+                      <stop offset="0%" stop-color="#ffffff" />
+                      <stop offset="22%" stop-color="#d4d4d8" />
+                      <stop offset="58%" stop-color="#52525b" />
+                      <stop offset="82%" stop-color="#18181b" />
+                      <stop offset="100%" stop-color="#71717a" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Luz -->
+                  <circle cx="55" cy="40" r="14" fill="#fbbf24" />
+                  <line x1="74" y1="54" x2="115" y2="82" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3" />
+                  <!-- Sombra proyectada -->
+                  <ellipse cx="220" cy="188" rx="85" ry="16" fill="#000" opacity="0.8" />
+                  <!-- Esfera -->
+                  <circle cx="195" cy="120" r="68" fill="url(#sphere3d)" />
+                  <!-- Etiquetas -->
+                  <text x="285" y="45" fill="#fff" font-size="11" font-weight="bold">1. Highlight (Brillo máximo / piel limpia)</text>
+                  <line x1="170" y1="95" x2="280" y2="42" stroke="#a1a1aa" stroke-width="1" />
+
+                  <text x="285" y="80" fill="#d4d4d8" font-size="11" font-weight="bold">2. Midtone (Medio tono 20% – 50%)</text>
+                  <line x1="215" y1="100" x2="280" y2="77" stroke="#a1a1aa" stroke-width="1" />
+
+                  <text x="285" y="115" fill="#fbbf24" font-size="11" font-weight="bold">3. Core Shadow (Núcleo oscuro 80% – 100%)</text>
+                  <line x1="235" y1="135" x2="280" y2="112" stroke="#fbbf24" stroke-width="1" />
+
+                  <text x="285" y="150" fill="#38bdf8" font-size="11" font-weight="bold">4. Reflected Light (Luz rebotada inferior)</text>
+                  <line x1="225" y1="168" x2="280" y2="147" stroke="#38bdf8" stroke-width="1" />
+
+                  <text x="285" y="185" fill="#a1a1aa" font-size="11" font-weight="bold">5. Cast Shadow (Sombra proyectada)</text>
+                  <line x1="255" y1="188" x2="280" y2="183" stroke="#a1a1aa" stroke-width="1" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 6. PARTE 6: Flujo de Realismo
+      if (diagramId === 'realismTextures') {
+        return `
+          <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 space-y-4">
+            <h4 class="font-bold text-white text-base"><i class="fa-solid fa-layer-group text-gold-400 mr-2"></i>Flujo de Trabajo en Realismo (Sin Líneas Duras)</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+                <div class="text-gold-400 font-extrabold mb-1">PASO 1 • Stencil Topográfico</div>
+                <p class="text-zinc-300">Mapa de islas de sombra posterizado en alto contraste con trazos punteados, sin contornos cerrados.</p>
+              </div>
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+                <div class="text-gold-400 font-extrabold mb-1">PASO 2 • Bloodlining (0803RL)</div>
+                <p class="text-zinc-300">Fijar las fronteras críticas con agua destilada pura o 10% Greywash antes de limpiar con vaselina.</p>
+              </div>
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800">
+                <div class="text-gold-400 font-extrabold mb-1">PASO 3 • Soft Layering (RM)</div>
+                <p class="text-zinc-300">Capas pendulares suaves con Curved Magnum Bugpin a 6.2 V + micro-texturas y reflejos blancos finales.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // 7. PARTE 7: Cover-up vs Blast-over + Diagnóstico en Cabina
+      if (diagramId === 'coverupAndTroubleshoot') {
+        return `
+          <div class="space-y-6">
+            <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h4 class="font-bold text-white text-base"><i class="fa-solid fa-wand-magic-sparkles text-gold-400 mr-2"></i>Comparativa Estratégica: Cover-up vs. Blast-over</h4>
+                <div class="flex gap-2">
+                  <button onclick="setCoverMode('coverup')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.coverMode === 'coverup' ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-950 text-zinc-300 border border-obsidian-700'}">Cover-up (Ocultación)</button>
+                  <button onclick="setCoverMode('blastover')" class="px-3 py-1.5 rounded-lg text-xs font-bold ${state.coverMode === 'blastover' ? 'bg-gold-500 text-obsidian-950' : 'bg-obsidian-950 text-zinc-300 border border-obsidian-700'}">Blast-over (Superposición)</button>
+                </div>
+              </div>
+              <div class="bg-obsidian-950 p-4 rounded-xl border border-obsidian-800 text-xs text-zinc-300 space-y-2">
+                ${state.coverMode === 'coverup' ? `
+                  <div class="font-bold text-gold-400 text-sm">Estrategia de Cover-up (Invisibilidad Total)</div>
+                  <p>• <strong>Objetivo:</strong> Ocultar al 100% el tatuaje viejo mediante redirección visual.</p>
+                  <p>• <strong>Regla de Escala:</strong> El nuevo diseño debe ser 2x a 3x más grande que el original.</p>
+                  <p>• <strong>Ubicación:</strong> Los detalles claros y el punto focal van sobre <em>piel limpia</em>; las texturas orgánicas densas (plumas, pétalos oscuros, escamas) cubren las líneas viejas.</p>
+                ` : `
+                  <div class="font-bold text-gold-400 text-sm">Estrategia de Blast-over (Superposición Audaz)</div>
+                  <p>• <strong>Objetivo:</strong> Superponer un diseño potente (Blackwork o Tradicional con líneas <code>14RL/18RS</code>) directamente sobre un tatuaje antiguo sin intentar borrarlo por completo.</p>
+                  <p>• <strong>Ventaja:</strong> El tatuaje anterior queda visible como textura fantasma de fondo, evitando sobretrabajar la piel o requerir sesiones láser previas.</p>
+                `}
+              </div>
+            </div>
+
+            <!-- Tabla Rápida de Diagnóstico -->
+            <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5">
+              <div class="flex items-center justify-between mb-3">
+                <h4 class="font-bold text-white text-base"><i class="fa-solid fa-kit-medical text-red-400 mr-2"></i>Guía Rápida de Problemas en Vivo</h4>
+                <button onclick="openTroubleshootingModal()" class="text-xs font-bold text-gold-400 hover:underline">Abrir modo interactivo &rarr;</button>
+              </div>
+              <div class="space-y-2.5">
+                ${troubleshootingCases.map(item => `
+                  <div class="bg-obsidian-950 p-3.5 rounded-xl border border-obsidian-800">
+                    <div class="font-bold text-sm text-white mb-1">${item.title}</div>
+                    <div class="text-xs text-zinc-400"><strong class="text-emerald-400">Solución inmediata:</strong> ${item.solutions[0]}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    // Handlers de simuladores
+    function updateNeedleDepth(val) {
+      state.needleDepth = parseFloat(val);
+      renderMainContent();
+    }
+    function selectNeedleType(type) {
+      state.selectedNeedle = type;
+      renderMainContent();
+    }
+    function updateLineSim(param, val) {
+      if (param === 'v') state.simVoltage = parseFloat(val);
+      if (param === 's') state.simSpeed = parseInt(val, 10);
+      renderMainContent();
+    }
+    function selectCup(id) {
+      state.selectedCup = id;
+      renderMainContent();
+    }
+    function setCoverMode(mode) {
+      state.coverMode = mode;
+      renderMainContent();
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL CONTENIDO PRINCIPAL
+    // =========================================================================
+    function renderMainContent() {
+      const mod = courseData.find(m => m.id === state.activeModuleId) || courseData[0];
+      const modDone = mod.exercises.filter(ex => state.completedExercises[ex.id]).length;
+      const modTotal = mod.exercises.length;
+
+      const prevMod = courseData.find(m => m.id === mod.id - 1);
+      const nextMod = courseData.find(m => m.id === mod.id + 1);
+
+      let tabContent = '';
+
+      if (state.activeTab === 'theory') {
+        const featuredVideo = mod.videos[0];
+        const featuredVidId = featuredVideo ? extractYouTubeId(featuredVideo.url) : '';
+
+        tabContent = `
+          <div class="space-y-4">
+            ${mod.theory.map(sec => `
+              <article class="bg-obsidian-900 border border-obsidian-700/90 rounded-2xl p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <h3 class="text-base sm:text-lg font-bold text-white">${sec.heading}</h3>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-500/15 text-gold-400 border border-gold-500/30">${sec.badge}</span>
+                </div>
+                <div class="text-sm text-zinc-300 leading-relaxed">
+                  ${sec.content}
+                </div>
+              </article>
+            `).join('')}
+
+            <!-- Reproductor de Video Destacado Integrado en la Teoría -->
+            ${featuredVidId ? `
+              <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 sm:p-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-red-400"><i class="fa-brands fa-youtube mr-1.5"></i>Demostración Práctica del Módulo</span>
+                    <h4 class="text-sm sm:text-base font-bold text-white mt-0.5">${featuredVideo.title}</h4>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a href="${featuredVideo.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/30 transition">
+                      <i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Ver en YouTube
+                    </a>
+                    <button onclick="setTab('videos')" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-gold-400 border border-gold-500/30 transition">
+                      Más videos (${mod.videos.length}) &rarr;
+                    </button>
+                  </div>
+                </div>
+                <div class="aspect-video w-full rounded-xl overflow-hidden border border-obsidian-700 bg-black relative">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed/${featuredVidId}?rel=0&modestbranding=1"
+                    title="${featuredVideo.title}"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <p class="text-[11px] text-zinc-400 mt-2.5 flex items-center gap-1.5">
+                  <i class="fa-solid fa-circle-info text-gold-400"></i>
+                  Si el entorno de vista previa restringe el reproductor incrustado, usa el botón rojo <strong class="text-zinc-200">"Ver en YouTube"</strong> para abrir la clase en una pestaña nueva.
+                </p>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else if (state.activeTab === 'diagrams') {
+        tabContent = renderInteractiveDiagram(mod.interactiveDiagramId);
+      } else if (state.activeTab === 'videos') {
+        const currentVideo = mod.videos[state.activeVideoIndex] || mod.videos[0];
+        const currentVidId = currentVideo ? extractYouTubeId(currentVideo.url) : '';
+
+        tabContent = `
+          <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 sm:p-6 space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white"><i class="fa-brands fa-youtube text-red-500 mr-2"></i>Videoteca Práctica del Módulo</h3>
+                <p class="text-xs text-zinc-400">Reproduce las clases aquí o ábrelas directamente en YouTube.</p>
+              </div>
+              ${currentVideo ? `
+                <a href="${currentVideo.url}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white transition shadow-md">
+                  <i class="fa-brands fa-youtube mr-1.5"></i>Abrir video en YouTube <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
+                </a>
+              ` : ''}
+            </div>
+
+            <!-- Reproductor Principal Incrustado -->
+            ${currentVidId ? `
+              <div class="space-y-2.5">
+                <div class="aspect-video w-full rounded-2xl overflow-hidden border border-obsidian-700 bg-black shadow-lg relative">
+                  <iframe
+                    class="w-full h-full"
+                    src="https://www.youtube-nocookie.com/embed/${currentVidId}?rel=0&modestbranding=1"
+                    title="${currentVideo.title}"
+                    referrerpolicy="strict-origin-when-cross-origin"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowfullscreen>
+                  </iframe>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-zinc-300 px-1">
+                  <span class="font-bold text-white">${currentVideo.title}</span>
+                  <span class="text-zinc-400 shrink-0"><i class="fa-regular fa-clock mr-1"></i>${currentVideo.duration}</span>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Selector de Lista de Videos del Módulo -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2 border-t border-obsidian-800">
+              ${mod.videos.map((v, idx) => {
+                const isSelected = idx === state.activeVideoIndex;
+                const thumbId = extractYouTubeId(v.url);
+                return `
+                  <div class="rounded-xl p-3 flex items-center justify-between gap-3 transition border ${
+                       isSelected
+                         ? 'bg-gold-500/15 border-gold-500/50 text-white'
+                         : 'bg-obsidian-950 hover:bg-obsidian-800 border-obsidian-700 text-zinc-300'
+                     }">
+                    <button onclick="selectVideo(${idx})" class="flex items-center gap-3 min-w-0 flex-1 text-left">
+                      <div class="w-16 h-11 rounded-lg overflow-hidden bg-black shrink-0 relative border border-obsidian-700">
+                        <img src="https://i.ytimg.com/vi/${thumbId}/mqdefault.jpg" alt="${v.title}" onerror="this.src='https://placehold.co/160x90/18181c/fbbf24?text=Video'" class="w-full h-full object-cover opacity-80" />
+                        <div class="absolute inset-0 flex items-center justify-center bg-black/30">
+                          <i class="fa-solid fa-play text-white text-xs"></i>
+                        </div>
+                      </div>
+                      <div class="min-w-0 flex-1">
+                        <div class="text-xs font-bold line-clamp-2 ${isSelected ? 'text-gold-400' : 'text-zinc-100'}">${v.title}</div>
+                        <div class="text-[11px] text-zinc-400 mt-1"><i class="fa-regular fa-clock mr-1"></i>${v.duration}</div>
+                      </div>
+                    </button>
+                    <a href="${v.url}" target="_blank" rel="noopener noreferrer" title="Abrir en YouTube"
+                       class="p-2.5 rounded-lg bg-obsidian-800 hover:bg-red-600 text-zinc-300 hover:text-white transition shrink-0">
+                      <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </a>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (state.activeTab === 'exercises') {
+        tabContent = `
+          <div class="bg-obsidian-900 border border-obsidian-700 rounded-2xl p-5 sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-bold text-white"><i class="fa-solid fa-clipboard-check text-gold-400 mr-2"></i>Prácticas Evaluables del Módulo</h3>
+                <p class="text-xs text-zinc-400">Marca cada ejercicio al completarlo en piel sintética o cabina para registrar tu avance.</p>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                ${modDone} de ${modTotal} completados
+              </span>
+            </div>
+            <div class="space-y-3">
+              ${mod.exercises.map((ex, idx) => {
+                const checked = !!state.completedExercises[ex.id];
+                return `
+                  <label class="flex items-start gap-3.5 p-4 rounded-xl border cursor-pointer transition ${
+                    checked
+                      ? 'bg-emerald-950/25 border-emerald-500/40 text-zinc-200'
+                      : 'bg-obsidian-950 border-obsidian-800 hover:border-obsidian-600 text-zinc-300'
+                  }">
+                    <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleExercise('${ex.id}')"
+                      class="mt-1 w-4 h-4 rounded accent-amber-500 cursor-pointer shrink-0" />
+                    <div class="text-sm leading-relaxed">
+                      <span class="font-bold text-gold-400 mr-1.5">Ejercicio ${idx + 1}:</span>
+                      <span class="${checked ? 'line-through text-zinc-400' : ''}">${ex.text}</span>
+                    </div>
+                  </label>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      document.getElementById('mainContent').innerHTML = `
+        <!-- Cabecera del Módulo -->
+        <div class="mb-6">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-gold-500/15 text-gold-400 border border-gold-500/30">${mod.level}</span>
+            <span class="text-xs text-zinc-500">Módulo ${mod.id} de ${courseData.length}</span>
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">${mod.title}</h2>
+          <p class="text-sm text-zinc-400 mt-1.5">${mod.subtitle}</p>
+        </div>
+
+        <!-- Navegación por Pestañas -->
+        <div class="flex overflow-x-auto border-b border-obsidian-700 mb-6 gap-1 sm:gap-2">
+          <button onclick="setTab('theory')" class="px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 ${state.activeTab === 'theory' ? 'tab-active' : 'text-zinc-400 hover:text-white'}">
+            <i class="fa-solid fa-book-open"></i> Teoría Detallada
+          </button>
+          <button onclick="setTab('diagrams')" class="px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 ${state.activeTab === 'diagrams' ? 'tab-active' : 'text-zinc-400 hover:text-white'}">
+            <i class="fa-solid fa-sliders"></i> Diagramas Interactivos
+          </button>
+          <button onclick="setTab('videos')" class="px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 ${state.activeTab === 'videos' ? 'tab-active' : 'text-zinc-400 hover:text-white'}">
+            <i class="fa-brands fa-youtube"></i> Videos (${mod.videos.length})
+          </button>
+          <button onclick="setTab('exercises')" class="px-4 py-3 text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-2 ${state.activeTab === 'exercises' ? 'tab-active' : 'text-zinc-400 hover:text-white'}">
+            <i class="fa-solid fa-list-check"></i> Ejercicios (${modDone}/${modTotal})
+          </button>
+        </div>
+
+        <!-- Contenido de la Pestaña -->
+        <div>${tabContent}</div>
+
+        <!-- Paginación Inferior entre Partes -->
+        <div class="mt-8 pt-6 border-t border-obsidian-800 flex items-center justify-between gap-4">
+          ${prevMod ? `
+            <button onclick="selectModule(${prevMod.id})" class="px-4 py-2.5 rounded-xl bg-obsidian-900 hover:bg-obsidian-800 border border-obsidian-700 text-xs font-bold text-zinc-300 flex items-center gap-2 transition">
+              <i class="fa-solid fa-arrow-left"></i> ${prevMod.shortTitle}
+            </button>
+          ` : '<div></div>'}
+          ${nextMod ? `
+            <button onclick="selectModule(${nextMod.id})" class="px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-extrabold flex items-center gap-2 transition shadow-lg shadow-gold-500/15">
+              Siguiente: ${nextMod.shortTitle} <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          ` : `
+            <div class="text-xs font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-4 py-2.5 rounded-xl">
+              <i class="fa-solid fa-award mr-1.5"></i> ¡Has llegado al final del programa!
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // BUSCADOR RÁPIDO DE TÉCNICAS
+    // =========================================================================
+    document.getElementById('searchInput').addEventListener('input', function(e) {
+      const q = e.target.value.trim().toLowerCase();
+      const panel = document.getElementById('searchResultsPanel');
+      const list = document.getElementById('searchResultsList');
+
+      if (q.length < 2) {
+        panel.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      courseData.forEach(mod => {
+        mod.theory.forEach(sec => {
+          const rawText = (sec.heading + ' ' + sec.content.replace(/<[^>]*>/g, ' ')).toLowerCase();
+          if (rawText.includes(q)) {
+            matches.push({ modId: mod.id, modShort: mod.shortTitle, heading: sec.heading });
+          }
+        });
+      });
+
+      panel.classList.remove('hidden');
+      if (matches.length === 0) {
+        list.innerHTML = `<div class="text-xs text-zinc-400 col-span-2">No se encontraron coincidencias para "${e.target.value}".</div>`;
+      } else {
+        list.innerHTML = matches.map(m => `
+          <button onclick="selectModule(${m.modId}, 'theory'); clearSearch();"
+            class="text-left p-3 rounded-xl bg-obsidian-950 hover:bg-obsidian-800 border border-obsidian-700 transition">
+            <div class="text-[11px] font-bold text-gold-400">${m.modShort}</div>
+            <div class="text-xs text-white font-semibold mt-0.5">${m.heading}</div>
+          </button>
+        `).join('');
+      }
+    });
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResultsPanel').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // MODAL DE DIAGNÓSTICO EN CABINA (TROUBLESHOOTING)
+    // =========================================================================
+    function openTroubleshootingModal() {
+      const modal = document.getElementById('troubleshootingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      renderTroubleshootingModal();
+    }
+
+    function closeTroubleshootingModal() {
+      const modal = document.getElementById('troubleshootingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectTroubleCase(id) {
+      state.activeTroubleId = id;
+      renderTroubleshootingModal();
+    }
+
+    function renderTroubleshootingModal() {
+      const selector = document.getElementById('troubleSelector');
+      const output = document.getElementById('troubleOutput');
+      const active = troubleshootingCases.find(c => c.id === state.activeTroubleId) || troubleshootingCases[0];
+
+      selector.innerHTML = troubleshootingCases.map(c => `
+        <button onclick="selectTroubleCase('${c.id}')"
+          class="p-3 rounded-xl text-left text-xs font-bold border transition flex items-center gap-2.5 ${
+            c.id === state.activeTroubleId
+              ? 'bg-red-500/20 border-red-500/50 text-white'
+              : 'bg-obsidian-950 border-obsidian-800 text-zinc-400 hover:text-white'
+          }">
+          <i class="fa-solid ${c.icon} text-red-400 shrink-0"></i>
+          <span>${c.title}</span>
+        </button>
+      `).join('');
+
+      output.innerHTML = `
+        <h4 class="font-bold text-white text-sm mb-3 flex items-center gap-2">
+          <i class="fa-solid ${active.icon} text-red-400"></i> ${active.title}
+        </h4>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-obsidian-900 p-3.5 rounded-xl border border-amber-500/25">
+            <div class="font-bold text-amber-400 uppercase mb-2">Causas Frecuentes</div>
+            <ul class="space-y-1.5 text-zinc-300 list-disc pl-4">
+              ${active.causes.map(cause => `<li>${cause}</li>`).join('')}
+            </ul>
+          </div>
+          <div class="bg-obsidian-900 p-3.5 rounded-xl border border-emerald-500/30">
+            <div class="font-bold text-emerald-400 uppercase mb-2">Solución Inmediata en Vivo</div>
+            <ul class="space-y-1.5 text-zinc-300 list-disc pl-4">
+              ${active.solutions.map(sol => `<li>${sol}</li>`).join('')}
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // CONTROL DEL MENÚ LATERAL MÓVIL E INSTALACIÓN
+    // =========================================================================
+    function openMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (sidebar) sidebar.classList.remove('-translate-x-full');
+      if (backdrop) backdrop.classList.remove('hidden');
+    }
+
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('sidebarBackdrop');
+      if (sidebar) sidebar.classList.add('-translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn')?.addEventListener('click', openMobileSidebar);
+    document.getElementById('closeSidebarBtn')?.addEventListener('click', closeMobileSidebar);
+    document.getElementById('sidebarBackdrop')?.addEventListener('click', closeMobileSidebar);
+
+    function openInstallGuideModal() {
+      const modal = document.getElementById('installGuideModal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      closeMobileSidebar();
+    }
+
+    function closeInstallGuideModal() {
+      const modal = document.getElementById('installGuideModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function downloadStandaloneHTML() {
+      // Clonamos el documento y limpiamos contenedores dinámicos para exportar un index.html virgen y limpio
+      const clone = document.documentElement.cloneNode(true);
+      const nav = clone.querySelector('#moduleNav');
+      const main = clone.querySelector('#mainContent');
+      const sidebar = clone.querySelector('#sidebar');
+      const backdrop = clone.querySelector('#sidebarBackdrop');
+      if (nav) nav.innerHTML = '<!-- Se genera dinámicamente por JS -->';
+      if (main) main.innerHTML = '<!-- Renderizado dinámico -->';
+      if (sidebar) sidebar.classList.add('-translate-x-full');
+      if (backdrop) backdrop.classList.add('hidden');
+
+      const htmlContent = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('¡Archivo index.html descargado!');
+    }
+
+    // Arranque inicial
+    window.onload = function() {
+      updateGlobalProgressUI();
+      renderMainContent();
+    };
+  </script>
+
+</body></html>
